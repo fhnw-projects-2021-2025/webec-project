@@ -1,4 +1,4 @@
-package ch.fhnw.webec.databasemanager.databasemanager;
+package ch.fhnw.webec.databasemanager;
 
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
