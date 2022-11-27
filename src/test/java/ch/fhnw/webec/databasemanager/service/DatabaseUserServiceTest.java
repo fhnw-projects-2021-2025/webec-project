@@ -2,12 +2,15 @@ package ch.fhnw.webec.databasemanager.service;
 
 import ch.fhnw.webec.databasemanager.model.Database;
 import ch.fhnw.webec.databasemanager.model.DatabaseUser;
+import ch.fhnw.webec.databasemanager.repository.AbstractRepositoryTest;
 import ch.fhnw.webec.databasemanager.repository.DatabaseUserRepository;
 import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringRunner;
 
 @RunWith(SpringRunner.class)
+@ContextConfiguration(initializers = AbstractRepositoryTest.TestDatabaseContextInitializer.class)
 @SpringBootTest
 public class DatabaseUserServiceTest extends AbstractDatabaseServiceTest<DatabaseUser, DatabaseUserRepository, DatabaseUserService> {
 
