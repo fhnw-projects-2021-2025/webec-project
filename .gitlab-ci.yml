@@ -1,0 +1,39 @@
+##################################################
+# EXTERNAL
+# Some configurations have been copied from the following tutorial
+# https://dev.to/sanjaybsm/spring-boot-docker-gitlab-continuous-integration-ci-1ia2
+##################################################
+
+image: gitlab/dind
+services:
+  - docker:dind
+
+variables:
+  DOCKER_HOST: "tcp://docker:2375" # Configuration for testcontainers
+  DOCKER_TLS_CERTDIR: ""
+  DOCKER_DRIVER: overlay2
+  SPRING_PROFILES_ACTIVE: gitlab-ci
+  APP_NAME: databasemanager
+
+stages:
+  - build
+  - test
+
+maven-build:
+  image: maven:3.8.3-openjdk-17
+  stage: build
+  script: "mvn clean package -B"
+  artifacts:
+    paths:
+      - target/*.war
+
+maven-test:
+  image: maven:3.8.3-openjdk-17
+  stage: test
+  script: "mvn test"
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - target/surefire-reports/TEST-*.xml
+        - target/failsafe-reports/TEST-*.xml
