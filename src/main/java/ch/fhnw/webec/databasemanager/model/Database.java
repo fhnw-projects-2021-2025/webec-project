@@ -17,7 +17,7 @@ public class Database extends AbstractEntity {
     @Enumerated(EnumType.STRING)
     private DatabasePurpose databasePurpose;
     @OneToMany(mappedBy = "database")
-    List<DatabaseUser> databaseUsers;
+    private List<DatabaseUser> databaseUsers;
 
     public Database(String sqlName, DatabaseServer databaseServer,
                     DatabasePurpose databasePurpose,
