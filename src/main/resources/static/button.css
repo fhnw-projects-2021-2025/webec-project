@@ -4,15 +4,28 @@ button {
     border: none;
 }
 
-button.icon-text {
+.icon-text {
     font-weight: 500;
     font-size: 100%;
     display: flex;
     align-items: center;
     padding: 0.625rem 1.25rem;
+    text-decoration: none;
+    color: #000;
 }
 
-button.icon {
+.icon-text .material-symbols-outlined {
+    font-size: 21px;
+}
+
+.outlined {
+    border: 0.0625rem solid #000;
+    border-radius: 0.25rem;
+}
+
+.icon {
     background-color: transparent;
     border: none;
+    text-decoration: none;
+    color: #000;
 }
