@@ -17,7 +17,7 @@
                 Servers
             </a>
             <a href="{{ href("/databases") }}" class="{{ request.servletPath == "/databases" ? "active" : "" }}">
-                Datenbanken
+                Databases
             </a>
         </nav>
     </header>

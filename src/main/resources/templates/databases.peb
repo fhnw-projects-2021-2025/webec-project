@@ -1,11 +1,11 @@
 {% extends "layout" %}
 
-{% block title %}Datenbanken{% endblock %}
+{% block title %}Databases{% endblock %}
 
 {% block main%}
 <main>
     <div class="header-row">
-        <h1>Datenbanken</h1>
+        <h1>Databases</h1>
         <button class="icon-text"><span class="material-symbols-outlined">add</span>Datenbank hinzufügen</button>
     </div>
 

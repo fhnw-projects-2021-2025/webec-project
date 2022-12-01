@@ -1,11 +1,11 @@
 {% extends "layout" %}
 
-{% block title %}Server{% endblock %}
+{% block title %}Servers{% endblock %}
 
 {% block main%}
 <main>
     <div class="header-row">
-        <h1>Server</h1>
+        <h1>Servers</h1>
         <button class="icon-text"><span class="material-symbols-outlined">add</span>Server hinzufügen</button>
     </div>
 
