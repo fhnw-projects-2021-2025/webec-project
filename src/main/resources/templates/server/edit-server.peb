@@ -1,0 +1,17 @@
+{% extends "baselayout" %}
+
+{% block title %}add database server{% endblock %}
+
+{% block content %}
+<main>
+    <div class="header-row">
+        <h1>edit database server</h1>
+    </div>
+
+    <div class="footer-row">
+        <a href="{{ href("/servers") }}" class="icon-text outlined"><span class="material-symbols-outlined">close</span>cancel</a>
+        <button class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database server</button>
+    </div>
+
+</main>
+{% endblock %}
