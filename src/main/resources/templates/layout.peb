@@ -1,0 +1,27 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="{{ href("/fonts.css") }}">
+    <link rel="stylesheet" href="{{ href("/style.css") }}">
+    <link rel="stylesheet" href="{{ href("/table.css") }}">
+    <link rel="stylesheet" href="{{ href("/button.css") }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,-25" />
+    <title>{% block title %}Title{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{{ href("/servers") }}" class="{{ request.servletPath == "/servers" ? "active" : "" }}">
+                Servers
+            </a>
+            <a href="{{ href("/databases") }}" class="{{ request.servletPath == "/databases" ? "active" : "" }}">
+                Datenbanken
+            </a>
+        </nav>
+    </header>
+    {% block main %}
+    {% endblock %}
+</body>
+</html>
