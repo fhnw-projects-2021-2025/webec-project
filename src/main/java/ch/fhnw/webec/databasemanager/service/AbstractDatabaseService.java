@@ -9,7 +9,7 @@ import java.util.Optional;
 
 public abstract class AbstractDatabaseService<ENTITY extends AbstractEntity, REPOSITORY extends IRepository<ENTITY>> {
 
-    private final REPOSITORY repository;
+    protected final REPOSITORY repository;
 
     public AbstractDatabaseService(REPOSITORY repository) {
         this.repository = repository;
@@ -35,5 +35,9 @@ public abstract class AbstractDatabaseService<ENTITY extends AbstractEntity, REP
 
     public void delete(ENTITY entity) {
         repository.delete(entity);
+    }
+
+    public void deleteById(Integer id) {
+        repository.deleteById(id);
     }
 }

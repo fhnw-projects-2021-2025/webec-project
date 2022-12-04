@@ -6,25 +6,25 @@
 <main>
     <div class="header-row">
         <h1>Databases</h1>
-        <a href="{{ href("/add-database") }}" class="icon-text"><span class="material-symbols-outlined">add</span>add database</a>
+        <a href="{{ href("/databases/add") }}" class="icon-text"><span class="material-symbols-outlined">add</span>add database</a>
     </div>
 
     <table>
         <tr>
             <th>Sql name</th>
-            <th>Server</th>
+            <th>database</th>
             <th>Purpose</th>
             <th></th>
         </tr>
-        {% for elem in list %}
+        {% for database in databases %}
             <tr>
-                <td>{{ elem.sqlName }}</td>
-                <td>{{ elem.server }}</td>
-                <td><span class="badge {{ elem.purpose }}">{{ elem.purpose }}</span></td>
+                <td>{{ database.sqlName }}</td>
+                <td>{{ database.database }}</td>
+                <td><span class="badge {{ database.purpose }}">{{ database.purpose }}</span></td>
                 <td class="action-column">
                     <span>
                         <button class="icon material-symbols-outlined">delete</button>
-                        <a href="{{ href("/edit-database/1") }}" class="icon material-symbols-outlined">edit</a>
+                        <a href="{{ href("/databases/" + database.id + "/edit") }}" class="icon material-symbols-outlined">edit</a>
                     </span>
                 </td>
             </tr>
