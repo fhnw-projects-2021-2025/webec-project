@@ -57,7 +57,7 @@ public class DatabaseServerApiController {
                 databaseServer.getHostname(),
                 databaseServer.getDriver(),
                 databaseServer.getPort(),
-                ""),
+                databaseServer.getBitwardenAuthUid()),
                 HttpStatus.OK);
     }
 
