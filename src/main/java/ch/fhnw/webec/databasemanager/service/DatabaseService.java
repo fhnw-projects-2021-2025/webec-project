@@ -4,10 +4,18 @@ import ch.fhnw.webec.databasemanager.model.Database;
 import ch.fhnw.webec.databasemanager.repository.DatabaseRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
-public class DatabaseService extends AbstractDatabaseService<Database, DatabaseRepository> {
+public class DatabaseService {
+
+    protected final DatabaseRepository repository;
 
     public DatabaseService(DatabaseRepository repository) {
-        super(repository);
+        this.repository = repository;
+    }
+
+    public List<Database> getDataByAll() {
+        return repository.findAll();
     }
 }

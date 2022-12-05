@@ -48,13 +48,13 @@ public class DatabaseUserRepositoryTest extends AbstractRepositoryTest<DatabaseU
 
     @Override
     protected void loadTestData() {
-        DatabaseServer databaseServer = databaseServerService.create(
+        DatabaseServer databaseServer = databaseServerRepository.save(
             new DatabaseServer("Test DB-Server 1", "db-server1.domain.com", "PostgreSQL", 5432,
                 "781d4761-7955-42a2-86eb-e593027ad609"));
-        databases.add(databaseService.create(new Database("DATABASE_1", databaseServer, DatabasePurpose.DEVELOPMENT)));
-        databases.add(databaseService.create(new Database("DATABASE_2", databaseServer, DatabasePurpose.TRAINING)));
-        databases.add(databaseService.create(new Database("DATABASE_3", databaseServer, DatabasePurpose.PRODUCTION)));
-        databases.add(databaseService.create(new Database("DATABASE_4", databaseServer, DatabasePurpose.TEST)));
+        databases.add(databaseRepository.save(new Database("DATABASE_1", databaseServer, DatabasePurpose.DEVELOPMENT)));
+        databases.add(databaseRepository.save(new Database("DATABASE_2", databaseServer, DatabasePurpose.TRAINING)));
+        databases.add(databaseRepository.save(new Database("DATABASE_3", databaseServer, DatabasePurpose.PRODUCTION)));
+        databases.add(databaseRepository.save(new Database("DATABASE_4", databaseServer, DatabasePurpose.TEST)));
 
         testData.add(new DatabaseUser("DB-User-1", "7e82bd03-a4a9-4c12-aed7-d3b3a1f4fdd9", databases.get(0)));
         testData.add(new DatabaseUser("DB-User-2", "c5a04eac-e4d9-4e60-ad2e-fc1eb94b3a51", databases.get(0)));
