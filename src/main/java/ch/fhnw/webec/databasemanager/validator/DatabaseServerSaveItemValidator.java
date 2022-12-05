@@ -1,8 +1,9 @@
-package ch.fhnw.webec.databasemanager.controller.api.server;
+package ch.fhnw.webec.databasemanager.validator;
 
 import java.util.HashMap;
 
-import ch.fhnw.webec.databasemanager.core.ValidationException;
+import ch.fhnw.webec.databasemanager.common.ValidationException;
+import ch.fhnw.webec.databasemanager.dto.DatabaseServerSaveItem;
 
 public class DatabaseServerSaveItemValidator {
 
@@ -14,7 +15,7 @@ public class DatabaseServerSaveItemValidator {
         }
 
         if (saveItem.driver().isBlank()) {
-            validations.put("driver", "1 Display name is required");
+            validations.put("driver", "Display name is required");
         }
 
         // todo: add validators

@@ -1,10 +1,10 @@
 package ch.fhnw.webec.databasemanager.service;
 
-import ch.fhnw.webec.databasemanager.controller.api.server.DatabaseServerSaveItem;
-import ch.fhnw.webec.databasemanager.controller.api.server.DatabaseServerSaveItemValidator;
-import ch.fhnw.webec.databasemanager.core.ValidationException;
+import ch.fhnw.webec.databasemanager.common.ValidationException;
+import ch.fhnw.webec.databasemanager.dto.DatabaseServerSaveItem;
 import ch.fhnw.webec.databasemanager.model.DatabaseServer;
 import ch.fhnw.webec.databasemanager.repository.DatabaseServerRepository;
+import ch.fhnw.webec.databasemanager.validator.DatabaseServerSaveItemValidator;
 
 import org.springframework.stereotype.Service;
 

@@ -1,4 +1,4 @@
-package ch.fhnw.webec.databasemanager.controller.database;
+package ch.fhnw.webec.databasemanager.controller;
 
 import java.util.stream.Collectors;
 
@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import ch.fhnw.webec.databasemanager.dto.DatabaseDisplayItem;
 import ch.fhnw.webec.databasemanager.service.DatabaseService;
 
 @Controller

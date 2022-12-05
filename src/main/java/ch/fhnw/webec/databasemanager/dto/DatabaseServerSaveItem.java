@@ -1,7 +1,6 @@
-package ch.fhnw.webec.databasemanager.controller.api.server;
+package ch.fhnw.webec.databasemanager.dto;
 
-public record DatabaseServerItem(
-        Integer id,
+public record DatabaseServerSaveItem(
         String displayName,
         String hostname,
         String driver,

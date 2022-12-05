@@ -1,4 +1,4 @@
-package ch.fhnw.webec.databasemanager.controller.api.server;
+package ch.fhnw.webec.databasemanager.controller;
 
 import java.util.Comparator;
 import java.util.List;
@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import ch.fhnw.webec.databasemanager.dto.DatabaseServerDisplayItem;
+import ch.fhnw.webec.databasemanager.dto.DatabaseServerItem;
+import ch.fhnw.webec.databasemanager.dto.DatabaseServerSaveItem;
 import ch.fhnw.webec.databasemanager.service.DatabaseServerService;
 
 @RestController

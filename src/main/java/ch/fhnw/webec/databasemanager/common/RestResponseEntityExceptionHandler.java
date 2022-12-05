@@ -1,4 +1,4 @@
-package ch.fhnw.webec.databasemanager.core;
+package ch.fhnw.webec.databasemanager.common;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;

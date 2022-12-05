@@ -1,4 +1,4 @@
-package ch.fhnw.webec.databasemanager.controller.database;
+package ch.fhnw.webec.databasemanager.dto;
 
 import ch.fhnw.webec.databasemanager.model.DatabasePurpose;
 

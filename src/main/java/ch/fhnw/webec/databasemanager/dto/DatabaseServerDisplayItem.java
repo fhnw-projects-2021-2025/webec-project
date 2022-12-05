@@ -1,4 +1,4 @@
-package ch.fhnw.webec.databasemanager.controller.api.server;
+package ch.fhnw.webec.databasemanager.dto;
 
 public record DatabaseServerDisplayItem(
         Integer id,
