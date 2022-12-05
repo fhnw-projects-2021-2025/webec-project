@@ -51,7 +51,7 @@ buttonAddServer.addEventListener("click", () => {
 
 buttonDialogCancel.addEventListener("click", () => {
   dialog.close();
-  formServerDetail.reset();
+  resetFormFields(formServerDetail);
 });
 
 formServerDetail.addEventListener("submit", async (event) => {
@@ -72,7 +72,7 @@ formServerDetail.addEventListener("submit", async (event) => {
   }
   if (result.ok) {
     dialog.close();
-    formServerDetail.reset();
+    resetFormFields(formServerDetail);
     reloadGrid();
   } else if (result.status === 400) {
     const validationMessages = await result.json();

@@ -23,6 +23,12 @@ const fillForm = (formElement, data) => {
   });
 };
 
+const resetFormFields = (formElement) => {
+  Object.values(formElement.elements).forEach((inputElement) => {
+    inputElement.value = null;
+  });
+};
+
 const resetFormValidity = (formElement) => {
   formElement
     .querySelectorAll(".error-message")
