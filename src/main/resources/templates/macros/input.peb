@@ -1,0 +1,7 @@
+{% macro input(type="text", name, label, value, validators) %}
+    <div class="input-wrapper">
+        <label for="{{ name }}" >{{ label }}</label>
+        <input type="{{ type }}" id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ validators }} />
+        <span class="error-message"></span>
+    </div>
+{% endmacro %}

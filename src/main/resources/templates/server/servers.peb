@@ -6,29 +6,39 @@
 <main>
     <div class="header-row">
         <h1>Servers</h1>
-        <a href="{{ href("/add-server") }}" class="icon-text"><span class="material-symbols-outlined">add</span>add database server</a>
+        <button id="button-add-server" class="icon-text"><span class="material-symbols-outlined">add</span>add database server</button>
     </div>
 
-    <table>
+    <table id="table-servers">
+        <thead>
         <tr>
             <th>Display name</th>
             <th>Connection string</th>
             <th>Number of databases</th>
             <th></th>
         </tr>
-        {% for elem in list %}
-            <tr>
-                <td>{{ elem.displayName }}</td>
-                <td>{{ elem.getConnectionString() }}</td>
-                <td>{{ elem.numberOfDatabases }}</td>
-                <td class="action-column">
-                    <span>
-                        <button class="icon material-symbols-outlined">delete</button>
-                        <a href="{{ href("/edit-server/1") }}" class="icon material-symbols-outlined">edit</a>
-                    </span>
-                </td>
-            </tr>
-        {% endfor %}
+        </thead>
+        <tbody>
+        </tbody>
     </table>
 </main>
+<dialog id="dialog-server-detail">
+    <div class="dialog-header">
+        <h2>Server</h2>
+    </div>
+    <form id="form-server-detail" novalidate>
+
+        <input type="hidden" name="id" >
+        {{ input(name="displayName", label="Display name", validators="required") }}
+        {{ input(name="hostname", label="Hostname", validators="required") }}
+        {{ input(name="driver", label="Driver", validators="required") }}
+        {{ input(type="number", name="port", label="Port", validators='required min="0" max="65535" ') }}
+        {{ input(name="bitwardenAuthUid", label="BitwardenAuthUid") }}
+
+        <div class="button-row">
+            <button id="button-dialog-cancel" class="icon-text outlined"><span class="material-symbols-outlined">close</span>cancel</button>
+            <button type="submit" class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database server</button>
+        </div>
+    </form>
+</dialog>
 {% endblock %}

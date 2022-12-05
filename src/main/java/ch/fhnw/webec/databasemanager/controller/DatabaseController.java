@@ -1,35 +1,37 @@
 package ch.fhnw.webec.databasemanager.controller;
 
-import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+
+import ch.fhnw.webec.databasemanager.dto.DatabaseDisplayItem;
+import ch.fhnw.webec.databasemanager.service.DatabaseService;
 
 @Controller
 public class DatabaseController {
 
+    private final DatabaseService databaseService;
+
+    public DatabaseController(DatabaseService databaseService) {
+        this.databaseService = databaseService;
+    }
+
     @GetMapping("/databases")
-    public String databases(Model model) {
-        var list = new ArrayList<DatabaseItem>();
-        list.add(new DatabaseItem("Database", "Server 1", "TEST"));
-        list.add(new DatabaseItem("Database", "Server 2", "DEVELOPMENT"));
-        list.add(new DatabaseItem("Database", "Server 3", "PRODUCTION"));
-        list.add(new DatabaseItem("Database", "Server 4", "TRAINING"));
-        model.addAttribute("list", list);
+    public String getDatabases(Model model) {
+        var databases = this.databaseService.getDataByAll()
+                .stream()
+                .map(database -> new DatabaseDisplayItem(
+                        database.getId(),
+                        database.getSqlName(),
+                        database.getDatabaseServer().getDisplayName(),
+                        database.getDatabasePurpose()))
+                .collect(Collectors.toList());
+
+        model.addAttribute("databases", databases);
 
         return "database/databases";
-    }
-
-    @GetMapping("/add-database")
-    public String addDatabase(Model model) {
-        return "database/add-database";
-    }
-
-    @GetMapping("/edit-database/{id}")
-    public String editDatabase(@PathVariable("id") Integer id, Model model) {
-        return "database/edit-database";
     }
 
 }
