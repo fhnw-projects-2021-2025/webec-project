@@ -5,9 +5,11 @@ import ch.fhnw.webec.databasemanager.repository.DatabaseUserRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class DatabaseUserService extends AbstractDatabaseService<DatabaseUser, DatabaseUserRepository> {
+public class DatabaseUserService {
+
+    protected final DatabaseUserRepository repository;
 
     public DatabaseUserService(DatabaseUserRepository repository) {
-        super(repository);
+        this.repository = repository;
     }
 }

@@ -8,11 +8,16 @@ import ch.fhnw.webec.databasemanager.validator.DatabaseServerSaveItemValidator;
 
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Optional;
+
 @Service
-public class DatabaseServerService extends AbstractDatabaseService<DatabaseServer, DatabaseServerRepository> {
+public class DatabaseServerService {
+
+    protected final DatabaseServerRepository repository;
 
     public DatabaseServerService(DatabaseServerRepository repository) {
-        super(repository);
+        this.repository = repository;
     }
 
     public void create(DatabaseServerSaveItem saveItem) throws ValidationException {
@@ -38,5 +43,17 @@ public class DatabaseServerService extends AbstractDatabaseService<DatabaseServe
                 saveItem.driver(),
                 saveItem.port(),
                 saveItem.bitwardenAuthUid()));
+    }
+
+    public Optional<DatabaseServer> getDataByKey(Integer key) {
+        return repository.findById(key);
+    }
+
+    public List<DatabaseServer> getDataByAll() {
+        return repository.findAll();
+    }
+
+    public void deleteById(Integer id) {
+        repository.deleteById(id);
     }
 }
