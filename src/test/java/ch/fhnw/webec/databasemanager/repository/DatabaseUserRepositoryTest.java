@@ -34,7 +34,7 @@ public class DatabaseUserRepositoryTest extends AbstractRepositoryTest<DatabaseU
     @Override
     public void setup() {
         databaseServerService = new DatabaseServerService(databaseServerRepository);
-        databaseService = new DatabaseService(databaseRepository);
+        databaseService = new DatabaseService(databaseRepository, databaseServerRepository);
         super.setup();
     }
 
