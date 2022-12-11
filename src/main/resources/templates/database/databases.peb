@@ -3,32 +3,43 @@
 {% block title %}databases{% endblock %}
 
 {% block main %}
+<script type="module" src="{{ href("/scripts/databases.js") }}" ></script>
 <main>
     <div class="header-row">
         <h1>Databases</h1>
-        <a href="{{ href("/databases/add") }}" class="icon-text"><span class="material-symbols-outlined">add</span>add database</a>
+        <button id="button-add-database" class="icon-text"><span class="material-symbols-outlined">add</span>add database</button>
     </div>
 
-    <table>
+    <table id="table-databases">
+        <thead>
         <tr>
             <th>Sql name</th>
-            <th>database</th>
+            <th>Database-Server</th>
             <th>Purpose</th>
+            <th>Created on</th>
+            <th>Updated on</th>
             <th></th>
         </tr>
-        {% for database in databases %}
-            <tr>
-                <td>{{ database.sqlName }}</td>
-                <td>{{ database.database }}</td>
-                <td><span class="badge {{ database.purpose }}">{{ database.purpose }}</span></td>
-                <td class="action-column">
-                    <span>
-                        <button class="icon material-symbols-outlined">delete</button>
-                        <a href="{{ href("/databases/" + database.id + "/edit") }}" class="icon material-symbols-outlined">edit</a>
-                    </span>
-                </td>
-            </tr>
-        {% endfor %}
+        </thead>
+        <tbody>
+        </tbody>
     </table>
 </main>
+<dialog id="dialog-database-detail">
+    <div class="dialog-header">
+        <h2>Server</h2>
+    </div>
+    <form id="form-database-detail" novalidate>
+
+        <input type="hidden" name="id" >
+        {{ input(name="sqlName", label="Sql name", validators="required") }}
+        {{ input(type="select", name="databaseServer", label="Database-Server", validators="required", options=["Database 1", "Database 2"]) }}
+        {{ input(type="select", name="purpose", label="Purpose", validators="required", options=["DEVELOPMENT", "TEST", "TRAINING", "PRODUCTION"]) }}
+
+        <div class="button-row">
+            <button id="button-dialog-cancel" class="icon-text outlined"><span class="material-symbols-outlined">close</span>cancel</button>
+            <button type="submit" class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database</button>
+        </div>
+    </form>
+</dialog>
 {% endblock %}

@@ -1,7 +1,16 @@
-{% macro input(type="text", name, label, value, validators) %}
+{# @pebvariable name="option" type="ch.fhnw.webec.databasemanager.dto.Tuple" #}
+{% macro input(type="text", name, label, value, validators, options=[]) %}
     <div class="input-wrapper">
         <label for="{{ name }}" >{{ label }}</label>
+{% if type == 'select' %}
+        <select id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ validators }}>
+            {% for option in options %}
+                <option value="{{ option }}">{{ option }}</option>
+            {% endfor %}
+        </select>
+{% else %}
         <input type="{{ type }}" id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ validators }} />
+{% endif %}
         <span class="error-message"></span>
     </div>
 {% endmacro %}
