@@ -7,7 +7,7 @@ const formServerDetail = document.getElementById("form-server-detail");
 
 const reloadGrid = async () => {
   const servers = await (await getRequest("api/servers")).json();
-  const columnsKeys = ["displayName", "connectionString", "numberOfDatabases"];
+  const columnsKeys = ["displayName", "connectionString", "numberOfDatabases", "createdOn", "updatedOn"];
 
   fillTable(tableServers, columnsKeys, servers, (tr, server) => {
     const buttonDelete = document.createElement("button");

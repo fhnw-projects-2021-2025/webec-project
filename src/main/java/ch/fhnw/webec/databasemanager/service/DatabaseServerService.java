@@ -1,5 +1,6 @@
 package ch.fhnw.webec.databasemanager.service;
 
+import ch.fhnw.webec.databasemanager.common.InvalidKeyException;
 import ch.fhnw.webec.databasemanager.common.ValidationException;
 import ch.fhnw.webec.databasemanager.dto.DatabaseServerSaveItem;
 import ch.fhnw.webec.databasemanager.model.DatabaseServer;
@@ -8,6 +9,7 @@ import ch.fhnw.webec.databasemanager.validator.DatabaseServerSaveItemValidator;
 
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,25 +26,28 @@ public class DatabaseServerService {
 
         DatabaseServerSaveItemValidator.validate(saveItem);
 
-        repository.save(new DatabaseServer(
-                saveItem.displayName(),
-                saveItem.hostname(),
-                saveItem.driver(),
-                saveItem.port(),
-                saveItem.bitwardenAuthUid()));
+        DatabaseServer databaseServer = new DatabaseServer(
+            saveItem.displayName(),
+            saveItem.hostname(),
+            saveItem.driver(),
+            saveItem.port(),
+            saveItem.bitwardenAuthUid());
+        databaseServer.setCreatedOn(new Date());
+
+        repository.save(databaseServer);
     }
 
     public void save(Integer id, DatabaseServerSaveItem saveItem) throws ValidationException {
 
         DatabaseServerSaveItemValidator.validate(saveItem);
+        DatabaseServer databaseServer = repository.findById(id).orElseThrow(() -> new InvalidKeyException("DatabaseServer"));
+        databaseServer.setHostname(saveItem.hostname());
+        databaseServer.setDriver(saveItem.driver());
+        databaseServer.setPort(saveItem.port());
+        databaseServer.setBitwardenAuthUid(saveItem.bitwardenAuthUid());
+        databaseServer.setUpdatedOn(new Date());
 
-        repository.save(new DatabaseServer(
-                id,
-                saveItem.displayName(),
-                saveItem.hostname(),
-                saveItem.driver(),
-                saveItem.port(),
-                saveItem.bitwardenAuthUid()));
+        repository.save(databaseServer);
     }
 
     public Optional<DatabaseServer> getDataByKey(Integer key) {
