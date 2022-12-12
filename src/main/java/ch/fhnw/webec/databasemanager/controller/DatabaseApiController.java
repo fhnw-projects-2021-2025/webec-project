@@ -55,7 +55,7 @@ public class DatabaseApiController {
         return new ResponseEntity<>(new DatabaseItem(
             database.getId(),
             database.getSqlName(),
-            database.getDatabaseServer().getDisplayName(),
+            database.getDatabaseServer().getId(),
             database.getDatabasePurpose()),
             HttpStatus.OK);
     }

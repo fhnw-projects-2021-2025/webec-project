@@ -11,7 +11,7 @@ const reloadGrid = async () => {
 
     fillTable(tableDatabases, columnsKeys, databases, (tr, database) => {
         const buttonDelete = document.createElement("button");
-        buttonDelete.innerText = "link_off";
+        buttonDelete.innerText = "delete";
         buttonDelete.title = "delete database";
         buttonDelete.className =
             "button-delete-database icon material-symbols-outlined";

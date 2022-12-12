@@ -4,7 +4,7 @@ import ch.fhnw.webec.databasemanager.model.DatabasePurpose;
 
 public record DatabaseSaveItem(
     String sqlName,
-    String databaseServer,
+    Integer databaseServerId,
     DatabasePurpose purpose
 ) {
 

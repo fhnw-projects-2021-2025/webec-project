@@ -14,7 +14,7 @@ public class DatabaseSaveItemValidator {
             validations.put("sqlName", "Sql name is required");
         }
 
-        if (saveItem.databaseServer().isBlank()) {
+        if (saveItem.databaseServerId() == null) {
             validations.put("databaseServer", "Database Server is required");
         }
 

@@ -31,7 +31,7 @@ public class DatabaseService {
     public void create(DatabaseSaveItem saveItem) {
 
         DatabaseSaveItemValidator.validate(saveItem);
-        DatabaseServer databaseServer = databaseServerRepository.findByDisplayName(saveItem.databaseServer()).orElseThrow(() -> new InvalidKeyException("DatabaseServer"));
+        DatabaseServer databaseServer = databaseServerRepository.findById(saveItem.databaseServerId()).orElseThrow(() -> new InvalidKeyException("DatabaseServer"));
 
         Database database = new Database(
             saveItem.sqlName(),
@@ -50,7 +50,7 @@ public class DatabaseService {
 
         DatabaseSaveItemValidator.validate(saveItem);
         Database database = repository.findById(id).orElseThrow(() -> new InvalidKeyException("Database"));
-        DatabaseServer databaseServer = databaseServerRepository.findByDisplayName(saveItem.databaseServer()).orElseThrow(() -> new InvalidKeyException("DatabaseServer"));
+        DatabaseServer databaseServer = databaseServerRepository.findById(saveItem.databaseServerId()).orElseThrow(() -> new InvalidKeyException("DatabaseServer"));
         database.setDatabasePurpose(saveItem.purpose());
         database.setSqlName(saveItem.sqlName());
         database.setDatabaseServer(databaseServer);

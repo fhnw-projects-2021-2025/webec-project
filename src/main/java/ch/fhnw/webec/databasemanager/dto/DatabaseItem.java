@@ -5,7 +5,7 @@ import ch.fhnw.webec.databasemanager.model.DatabasePurpose;
 public record DatabaseItem(
     Integer id,
     String sqlName,
-    String databaseServer,
+    Integer databaseServerId,
     DatabasePurpose purpose
 ) {
 }
