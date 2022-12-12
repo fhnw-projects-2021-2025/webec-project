@@ -17,9 +17,11 @@ import java.util.Optional;
 public class DatabaseServerService {
 
     protected final DatabaseServerRepository repository;
+    protected final DatabaseService databaseService;
 
-    public DatabaseServerService(DatabaseServerRepository repository) {
+    public DatabaseServerService(DatabaseServerRepository repository, DatabaseService databaseService) {
         this.repository = repository;
+        this.databaseService = databaseService;
     }
 
     public void create(DatabaseServerSaveItem saveItem) throws ValidationException {
@@ -35,6 +37,9 @@ public class DatabaseServerService {
         databaseServer.setCreatedOn(new Date());
 
         repository.save(databaseServer);
+
+        // TODO scan for databases on server
+        // TODO scan for users on server
     }
 
     public void save(Integer id, DatabaseServerSaveItem saveItem) throws ValidationException {
@@ -48,6 +53,9 @@ public class DatabaseServerService {
         databaseServer.setUpdatedOn(new Date());
 
         repository.save(databaseServer);
+
+        // TODO scan for databases on server
+        // TODO scan for users on server
     }
 
     public Optional<DatabaseServer> getDataByKey(Integer key) {
@@ -59,6 +67,9 @@ public class DatabaseServerService {
     }
 
     public void deleteById(Integer id) {
+        databaseService.deleteByServer(repository
+            .findById(id)
+            .orElseThrow(() -> new InvalidKeyException("databaseServer")));
         repository.deleteById(id);
     }
 }

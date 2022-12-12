@@ -18,10 +18,12 @@ public class DatabaseService {
 
     protected final DatabaseRepository repository;
     protected final DatabaseServerRepository databaseServerRepository;
+    protected final DatabaseUserService databaseUserService;
 
-    public DatabaseService(DatabaseRepository repository, DatabaseServerRepository databaseServerRepository) {
+    public DatabaseService(DatabaseRepository repository, DatabaseServerRepository databaseServerRepository, DatabaseUserService databaseUserService) {
         this.repository = repository;
         this.databaseServerRepository = databaseServerRepository;
+        this.databaseUserService = databaseUserService;
     }
 
     public List<Database> getDataByAll() {
@@ -39,8 +41,9 @@ public class DatabaseService {
             saveItem.purpose()
         );
         database.setCreatedOn(new Date());
+        database = repository.save(database);
 
-        repository.save(database);
+        databaseUserService.create(database, database.getSqlName());
 
         // TODO create database
 
@@ -60,10 +63,22 @@ public class DatabaseService {
     }
 
     public void deleteById(Integer id) {
+        databaseUserService.deleteByDatabase(repository.findById(id).orElseThrow(() -> new InvalidKeyException("Database")));
         repository.deleteById(id);
     }
 
     public Optional<Database> getDataByKey(Integer id) {
         return repository.findById(id);
+    }
+
+    public void deleteByServer(DatabaseServer databaseServer) {
+        List<Database> databases = repository
+            .findByDatabaseServer(databaseServer)
+            .orElseThrow(() -> new InvalidKeyException("databaseServer"));
+
+        for(Database database : databases) {
+            databaseUserService.deleteByDatabase(database);
+            repository.deleteById(database.getId());
+        }
     }
 }
