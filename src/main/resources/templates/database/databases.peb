@@ -41,4 +41,24 @@
         </div>
     </form>
 </dialog>
+<dialog id="dialog-database-users">
+    <div class="dialog-header">
+        <h2>Users</h2>
+    </div>
+    <table id="table-users">
+        <thead>
+        <tr>
+            <th>Display Name</th>
+            <th>Created on</th>
+            <th>Updated on</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+    <div class="button-row">
+        <button id="button-dialog-close" class="icon-text outlined"><span class="material-symbols-outlined">close</span>close</button>
+    </div>
+</dialog>
 {% endblock %}

@@ -4,9 +4,11 @@ import ch.fhnw.webec.databasemanager.common.DateUtility;
 import ch.fhnw.webec.databasemanager.dto.DatabaseDisplayItem;
 import ch.fhnw.webec.databasemanager.dto.DatabaseItem;
 import ch.fhnw.webec.databasemanager.dto.DatabaseSaveItem;
+import ch.fhnw.webec.databasemanager.dto.DatabaseUserDisplayItem;
 import ch.fhnw.webec.databasemanager.model.AbstractEntity;
 import ch.fhnw.webec.databasemanager.model.Database;
 import ch.fhnw.webec.databasemanager.service.DatabaseService;
+import ch.fhnw.webec.databasemanager.service.DatabaseUserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,9 +29,11 @@ import java.util.stream.Collectors;
 public class DatabaseApiController {
 
     private final DatabaseService databaseService;
+    private final DatabaseUserService databaseUserService;
 
-    public DatabaseApiController(DatabaseService databaseService) {
+    public DatabaseApiController(DatabaseService databaseService, DatabaseUserService databaseUserService) {
         this.databaseService = databaseService;
+        this.databaseUserService = databaseUserService;
     }
 
     @GetMapping
@@ -76,5 +80,18 @@ public class DatabaseApiController {
     public ResponseEntity<?> deleteDatabase(@PathVariable Integer id) {
         databaseService.deleteById(id);
         return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    @GetMapping("/{id}/users")
+    public ResponseEntity<List<DatabaseUserDisplayItem>> getDatabaseUsers(@PathVariable Integer id) {
+        List<DatabaseUserDisplayItem> users = databaseUserService.getDataByDatabaseId(id)
+            .stream()
+            .sorted(Comparator.comparing(AbstractEntity::getId))
+            .map(user -> new DatabaseUserDisplayItem(
+                user.getDisplayName(),
+                DateUtility.formatDateTime(user.getCreatedOn()),
+                DateUtility.formatDateTime(user.getUpdatedOn())))
+            .collect(Collectors.toList());
+        return ResponseEntity.ok(users);
     }
 }

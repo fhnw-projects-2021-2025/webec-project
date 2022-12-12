@@ -19,3 +19,7 @@ dialog::backdrop {
 .dialog-header h2 {
     margin: 0;
 }
+
+#dialog-database-users {
+    width: 50rem;
+}

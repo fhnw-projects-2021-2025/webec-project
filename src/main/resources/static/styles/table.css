@@ -1,5 +1,5 @@
 table {
-    flex: 1;
+    width: 100%;
     border-collapse: collapse;
     border-radius: 0.25rem;
     background-color: #fff;
