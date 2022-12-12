@@ -37,7 +37,7 @@
 
         <div class="button-row">
             <button id="button-dialog-cancel" class="icon-text outlined"><span class="material-symbols-outlined">close</span>cancel</button>
-            <button type="submit" class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database server</button>
+            <button id="button-dialog-save" type="submit" class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database server</button>
         </div>
     </form>
 </dialog>
