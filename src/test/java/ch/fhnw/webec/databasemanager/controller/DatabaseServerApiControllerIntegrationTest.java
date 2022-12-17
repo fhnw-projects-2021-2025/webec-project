@@ -9,9 +9,9 @@ import ch.fhnw.webec.databasemanager.model.DatabaseServer;
 import ch.fhnw.webec.databasemanager.repository.AbstractRepositoryTest;
 import ch.fhnw.webec.databasemanager.repository.DatabaseServerRepository;
 import ch.fhnw.webec.databasemanager.service.DatabaseServerService;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -58,7 +58,7 @@ public class DatabaseServerApiControllerIntegrationTest {
         databaseServer2 = databaseServerService.create(new DatabaseServerSaveItem("DB-Server-2", "db.server2.com", "oracle", 1521, "15adbe10-4982-45fc-a16c-4db938e8e2c5"));
     }
 
-    @AfterEach
+    @After
     public void cleanup() {
         databaseServerRepository.deleteAll();
     }
