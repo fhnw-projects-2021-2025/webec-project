@@ -7,23 +7,15 @@ const formServerDetail = document.getElementById("form-server-detail");
 
 const reloadGrid = async () => {
   const servers = await (await getRequest("api/servers")).json();
-  const columnsKeys = ["displayName", "connectionString", "numberOfDatabases"];
+  const columnsKeys = ["displayName", "connectionString", "numberOfDatabases", "createdOn", "updatedOn"];
 
   fillTable(tableServers, columnsKeys, servers, (tr, server) => {
-    const buttonDelete = document.createElement("button");
-    buttonDelete.innerText = "link_off";
-    buttonDelete.title = "unlink server";
-    buttonDelete.className =
-      "button-delete-server icon material-symbols-outlined";
-    buttonDelete.addEventListener("click", async () => {
+    const buttonDelete = createActionButton("link_off", "unlink server", async () => {
       await deleteRequest(`api/servers/${server.id}/delete`);
       reloadGrid();
     });
 
-    const buttonEdit = document.createElement("button");
-    buttonEdit.innerText = "edit";
-    buttonEdit.className = "button-edit-server icon material-symbols-outlined";
-    buttonEdit.addEventListener("click", () => openEditDialog(server.id));
+    const buttonEdit = createActionButton("edit", "edit server", () => openEditDialog(server.id));
 
     const span = document.createElement("span");
     span.appendChild(buttonDelete);

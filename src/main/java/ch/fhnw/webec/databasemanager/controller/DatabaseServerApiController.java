@@ -4,6 +4,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import ch.fhnw.webec.databasemanager.common.DateUtility;
+import ch.fhnw.webec.databasemanager.model.AbstractEntity;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -33,32 +35,34 @@ public class DatabaseServerApiController {
     @GetMapping
     public ResponseEntity<List<DatabaseServerDisplayItem>> getDatabaseServers() {
         var servers = this.databaseServerService.getDataByAll()
-                .stream()
-                .sorted(Comparator.comparing(databaseServer -> databaseServer.getId()))
-                .map(databaseServer -> new DatabaseServerDisplayItem(
-                        databaseServer.getId(),
-                        databaseServer.getDisplayName(),
-                        String.format("%s://%s:%s",
-                                databaseServer.getDriver(),
-                                databaseServer.getHostname(),
-                                databaseServer.getPort()),
-                        databaseServer.getDatabases().size()))
-                .collect(Collectors.toList());
+            .stream()
+            .sorted(Comparator.comparing(AbstractEntity::getId))
+            .map(databaseServer -> new DatabaseServerDisplayItem(
+                databaseServer.getId(),
+                databaseServer.getDisplayName(),
+                String.format("%s://%s:%s",
+                    databaseServer.getDriver(),
+                    databaseServer.getHostname(),
+                    databaseServer.getPort()),
+                databaseServer.getDatabases().size(),
+                DateUtility.formatDateTime(databaseServer.getCreatedOn()),
+                DateUtility.formatDateTime(databaseServer.getUpdatedOn())))
+            .collect(Collectors.toList());
 
         return ResponseEntity.ok(servers);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<DatabaseServerItem> getDatabaseServer(@PathVariable Integer id) {
-        var databaseServer = databaseServerService.getDataByKey(id).orElseThrow();
+        var databaseServer = databaseServerService.getDataByKey(id);
         return new ResponseEntity<>(new DatabaseServerItem(
-                databaseServer.getId(),
-                databaseServer.getDisplayName(),
-                databaseServer.getHostname(),
-                databaseServer.getDriver(),
-                databaseServer.getPort(),
-                databaseServer.getBitwardenAuthUid()),
-                HttpStatus.OK);
+            databaseServer.getId(),
+            databaseServer.getDisplayName(),
+            databaseServer.getHostname(),
+            databaseServer.getDriver(),
+            databaseServer.getPort(),
+            databaseServer.getBitwardenAuthUid()),
+            HttpStatus.OK);
     }
 
     @PutMapping("/create")
@@ -69,7 +73,7 @@ public class DatabaseServerApiController {
 
     @PostMapping("/{id}/save")
     public ResponseEntity<?> saveDatabaseServer(@PathVariable Integer id,
-            @RequestBody DatabaseServerSaveItem saveItem) {
+                                                @RequestBody DatabaseServerSaveItem saveItem) {
         databaseServerService.save(id, saveItem);
         return new ResponseEntity<>(HttpStatus.OK);
     }

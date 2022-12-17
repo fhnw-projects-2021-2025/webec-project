@@ -4,8 +4,6 @@ import ch.fhnw.webec.databasemanager.model.Database;
 import ch.fhnw.webec.databasemanager.model.DatabasePurpose;
 import ch.fhnw.webec.databasemanager.model.DatabaseServer;
 import ch.fhnw.webec.databasemanager.model.DatabaseUser;
-import ch.fhnw.webec.databasemanager.service.DatabaseServerService;
-import ch.fhnw.webec.databasemanager.service.DatabaseService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,9 +19,7 @@ import java.util.List;
 @ContextConfiguration(initializers = AbstractRepositoryTest.TestDatabaseContextInitializer.class)
 public class DatabaseUserRepositoryTest extends AbstractRepositoryTest<DatabaseUser, DatabaseUserRepository> {
 
-    private DatabaseServerService databaseServerService;
     private List<Database> databases = new ArrayList<>();
-    private DatabaseService databaseService;
 
     @Autowired
     private DatabaseServerRepository databaseServerRepository;
@@ -33,8 +29,6 @@ public class DatabaseUserRepositoryTest extends AbstractRepositoryTest<DatabaseU
     @BeforeEach
     @Override
     public void setup() {
-        databaseServerService = new DatabaseServerService(databaseServerRepository);
-        databaseService = new DatabaseService(databaseRepository);
         super.setup();
     }
 

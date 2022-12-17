@@ -15,13 +15,13 @@ label {
     font-weight: 500;
 }
 
-input {
+input, select {
     border: 0.1rem solid #7c7c7c;
     border-radius: 0.25rem;
     padding: 1rem 1.1rem;
 }
 
-input:invalid {
+input:invalid, select:invalid {
     border: 0.1rem solid #dc3545;
 }
 

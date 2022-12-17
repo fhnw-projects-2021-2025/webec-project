@@ -1,5 +1,6 @@
 package ch.fhnw.webec.databasemanager.service;
 
+import ch.fhnw.webec.databasemanager.common.InvalidKeyException;
 import ch.fhnw.webec.databasemanager.common.ValidationException;
 import ch.fhnw.webec.databasemanager.dto.DatabaseServerSaveItem;
 import ch.fhnw.webec.databasemanager.model.DatabaseServer;
@@ -8,6 +9,7 @@ import ch.fhnw.webec.databasemanager.validator.DatabaseServerSaveItemValidator;
 
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,38 +17,54 @@ import java.util.Optional;
 public class DatabaseServerService {
 
     protected final DatabaseServerRepository repository;
+    protected final DatabaseService databaseService;
 
-    public DatabaseServerService(DatabaseServerRepository repository) {
+    public DatabaseServerService(DatabaseServerRepository repository, DatabaseService databaseService) {
         this.repository = repository;
+        this.databaseService = databaseService;
     }
 
-    public void create(DatabaseServerSaveItem saveItem) throws ValidationException {
+    public DatabaseServer create(DatabaseServerSaveItem saveItem) throws ValidationException {
 
         DatabaseServerSaveItemValidator.validate(saveItem);
 
-        repository.save(new DatabaseServer(
-                saveItem.displayName(),
-                saveItem.hostname(),
-                saveItem.driver(),
-                saveItem.port(),
-                saveItem.bitwardenAuthUid()));
+        DatabaseServer databaseServer = new DatabaseServer(
+            saveItem.displayName(),
+            saveItem.hostname(),
+            saveItem.driver(),
+            saveItem.port(),
+            saveItem.bitwardenAuthUid());
+        databaseServer.setCreatedOn(new Date());
+
+        repository.save(databaseServer);
+
+        // TODO scan for databases on server
+        // TODO scan for users on server
+
+        return databaseServer;
     }
 
-    public void save(Integer id, DatabaseServerSaveItem saveItem) throws ValidationException {
+    public DatabaseServer save(Integer id, DatabaseServerSaveItem saveItem) throws ValidationException {
 
         DatabaseServerSaveItemValidator.validate(saveItem);
+        DatabaseServer databaseServer = repository.findById(id).orElseThrow(() -> new InvalidKeyException("DatabaseServer"));
+        databaseServer.setDisplayName(saveItem.displayName());
+        databaseServer.setHostname(saveItem.hostname());
+        databaseServer.setDriver(saveItem.driver());
+        databaseServer.setPort(saveItem.port());
+        databaseServer.setBitwardenAuthUid(saveItem.bitwardenAuthUid());
+        databaseServer.setUpdatedOn(new Date());
 
-        repository.save(new DatabaseServer(
-                id,
-                saveItem.displayName(),
-                saveItem.hostname(),
-                saveItem.driver(),
-                saveItem.port(),
-                saveItem.bitwardenAuthUid()));
+        repository.save(databaseServer);
+
+        // TODO scan for databases on server
+        // TODO scan for users on server
+
+        return databaseServer;
     }
 
-    public Optional<DatabaseServer> getDataByKey(Integer key) {
-        return repository.findById(key);
+    public DatabaseServer getDataByKey(Integer key) {
+        return repository.findById(key).orElseThrow(() -> new InvalidKeyException("databaseServer"));
     }
 
     public List<DatabaseServer> getDataByAll() {
@@ -54,6 +72,9 @@ public class DatabaseServerService {
     }
 
     public void deleteById(Integer id) {
+        databaseService.deleteByServer(repository
+            .findById(id)
+            .orElseThrow(() -> new InvalidKeyException("databaseServer")));
         repository.deleteById(id);
     }
 }
