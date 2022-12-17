@@ -63,8 +63,8 @@ public class DatabaseServerService {
         return databaseServer;
     }
 
-    public Optional<DatabaseServer> getDataByKey(Integer key) {
-        return repository.findById(key);
+    public DatabaseServer getDataByKey(Integer key) {
+        return repository.findById(key).orElseThrow(() -> new InvalidKeyException("databaseServer"));
     }
 
     public List<DatabaseServer> getDataByAll() {

@@ -55,7 +55,7 @@ public class DatabaseApiController {
 
     @GetMapping("/{id}")
     public ResponseEntity<DatabaseItem> getDatabase(@PathVariable Integer id) {
-        Database database = databaseService.getDataByKey(id).orElseThrow();
+        Database database = databaseService.getDataByKey(id);
         return new ResponseEntity<>(new DatabaseItem(
             database.getId(),
             database.getSqlName(),

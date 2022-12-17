@@ -54,7 +54,7 @@ public class DatabaseServerApiController {
 
     @GetMapping("/{id}")
     public ResponseEntity<DatabaseServerItem> getDatabaseServer(@PathVariable Integer id) {
-        var databaseServer = databaseServerService.getDataByKey(id).orElseThrow();
+        var databaseServer = databaseServerService.getDataByKey(id);
         return new ResponseEntity<>(new DatabaseServerItem(
             databaseServer.getId(),
             databaseServer.getDisplayName(),

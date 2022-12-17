@@ -71,8 +71,8 @@ public class DatabaseService {
         repository.deleteById(database.getId());
     }
 
-    public Optional<Database> getDataByKey(Integer id) {
-        return repository.findById(id);
+    public Database getDataByKey(Integer id) {
+        return repository.findById(id).orElseThrow(() -> new InvalidKeyException("database"));
     }
 
     public void deleteByServer(DatabaseServer databaseServer) {

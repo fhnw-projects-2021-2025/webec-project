@@ -76,19 +76,16 @@ public class DatabaseServerServiceTest {
 
     @Test
     public void testGetDataByExistingKey() {
-        Optional<DatabaseServer> databaseServer = databaseServerService.getDataByKey(databaseServer1.getId());
+        DatabaseServer databaseServer = databaseServerService.getDataByKey(databaseServer1.getId());
 
-        assertTrue(databaseServer.isPresent());
-        assertEquals(databaseServer1, databaseServer.get());
+        assertEquals(databaseServer1, databaseServer);
 
         verify(databaseServerRepository, times(1)).findById(databaseServer1.getId());
     }
 
     @Test
     public void testGetDataByNotExistingKey() {
-        Optional<DatabaseServer> databaseServer = databaseServerService.getDataByKey(INVALID_DATABASE_SERVER_ID);
-
-        assertFalse(databaseServer.isPresent());
+        assertThrows(InvalidKeyException.class, () -> databaseServerService.getDataByKey(INVALID_DATABASE_SERVER_ID));
 
         verify(databaseServerRepository, times(1)).findById(INVALID_DATABASE_SERVER_ID);
     }

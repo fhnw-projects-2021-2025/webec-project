@@ -36,10 +36,7 @@ public class DatabaseUserService {
         // TODO create bitwarden credentials
         String bitwardenAuthUid = "";
 
-        DatabaseUser user = new DatabaseUser(
-            name,
-            bitwardenAuthUid,
-            database);
+        DatabaseUser user = new DatabaseUser(name, bitwardenAuthUid, database);
         user.setCreatedOn(new Date());
 
         repository.save(user);
