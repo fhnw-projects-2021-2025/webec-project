@@ -30,7 +30,7 @@ public class DatabaseService {
         return repository.findAll();
     }
 
-    public void create(DatabaseSaveItem saveItem) {
+    public Database create(DatabaseSaveItem saveItem) {
 
         DatabaseSaveItemValidator.validate(saveItem);
         DatabaseServer databaseServer = databaseServerRepository.findById(saveItem.databaseServerId()).orElseThrow(() -> new InvalidKeyException("DatabaseServer"));
@@ -43,13 +43,14 @@ public class DatabaseService {
         database.setCreatedOn(new Date());
         database = repository.save(database);
 
-        databaseUserService.create(database, database.getSqlName());
+        databaseUserService.create(database.getId(), database.getSqlName());
 
         // TODO create database
 
+        return database;
     }
 
-    public void save(Integer id, DatabaseSaveItem saveItem) {
+    public Database save(Integer id, DatabaseSaveItem saveItem) {
 
         DatabaseSaveItemValidator.validate(saveItem);
         Database database = repository.findById(id).orElseThrow(() -> new InvalidKeyException("Database"));
@@ -60,11 +61,14 @@ public class DatabaseService {
         database.setUpdatedOn(new Date());
 
         repository.save(database);
+
+        return database;
     }
 
     public void deleteById(Integer id) {
-        databaseUserService.deleteByDatabase(repository.findById(id).orElseThrow(() -> new InvalidKeyException("Database")));
-        repository.deleteById(id);
+        Database database = repository.findById(id).orElseThrow(() -> new InvalidKeyException("Database"));
+        databaseUserService.deleteByDatabaseId(database.getId());
+        repository.deleteById(database.getId());
     }
 
     public Optional<Database> getDataByKey(Integer id) {
@@ -72,12 +76,14 @@ public class DatabaseService {
     }
 
     public void deleteByServer(DatabaseServer databaseServer) {
+        databaseServer = databaseServerRepository.findById(databaseServer.getId()).orElseThrow(() -> new InvalidKeyException("databaseServer"));
+
         List<Database> databases = repository
             .findByDatabaseServer(databaseServer)
             .orElseThrow(() -> new InvalidKeyException("databaseServer"));
 
         for(Database database : databases) {
-            databaseUserService.deleteByDatabase(database);
+            databaseUserService.deleteByDatabaseId(database.getId());
             repository.deleteById(database.getId());
         }
     }

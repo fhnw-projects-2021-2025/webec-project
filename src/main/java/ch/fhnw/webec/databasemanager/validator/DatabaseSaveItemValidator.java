@@ -10,7 +10,7 @@ public class DatabaseSaveItemValidator {
     public static void validate(DatabaseSaveItem saveItem) {
         var validations = new HashMap<String, String>();
 
-        if (saveItem.sqlName().isBlank()) {
+        if (saveItem.sqlName() == null || saveItem.sqlName().isBlank()) {
             validations.put("sqlName", "Sql name is required");
         }
 
