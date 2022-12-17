@@ -1,6 +1,7 @@
 package ch.fhnw.webec.databasemanager.service;
 
 import ch.fhnw.webec.databasemanager.common.InvalidKeyException;
+import ch.fhnw.webec.databasemanager.common.ValidationException;
 import ch.fhnw.webec.databasemanager.model.Database;
 import ch.fhnw.webec.databasemanager.model.DatabaseUser;
 import ch.fhnw.webec.databasemanager.repository.DatabaseRepository;
@@ -8,6 +9,7 @@ import ch.fhnw.webec.databasemanager.repository.DatabaseUserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 
 @Service
@@ -21,7 +23,15 @@ public class DatabaseUserService {
         this.databaseRepository = databaseRepository;
     }
 
-    public void create(Database database, String name) {
+    public DatabaseUser create(Integer databaseId, String name) {
+
+        if(name == null || name.isBlank()) {
+            var validations = new HashMap<String, String>();
+            validations.put("name", "Name is required");
+            throw new ValidationException(validations);
+        }
+
+        Database database = databaseRepository.findById(databaseId).orElseThrow(() -> new InvalidKeyException("database"));
 
         // TODO create bitwarden credentials
         String bitwardenAuthUid = "";
@@ -35,9 +45,13 @@ public class DatabaseUserService {
         repository.save(user);
 
         // TODO create user
+
+        return user;
     }
 
-    public void deleteByDatabase(Database database) {
+    public void deleteByDatabaseId(Integer databaseId) {
+        Database database = databaseRepository.findById(databaseId).orElseThrow(() -> new InvalidKeyException("database"));
+
         List<DatabaseUser> users = repository
             .findByDatabase(database)
             .orElseThrow(() -> new InvalidKeyException("database"));
