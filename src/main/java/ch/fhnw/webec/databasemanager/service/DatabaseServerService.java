@@ -24,7 +24,7 @@ public class DatabaseServerService {
         this.databaseService = databaseService;
     }
 
-    public void create(DatabaseServerSaveItem saveItem) throws ValidationException {
+    public DatabaseServer create(DatabaseServerSaveItem saveItem) throws ValidationException {
 
         DatabaseServerSaveItemValidator.validate(saveItem);
 
@@ -40,12 +40,15 @@ public class DatabaseServerService {
 
         // TODO scan for databases on server
         // TODO scan for users on server
+
+        return databaseServer;
     }
 
-    public void save(Integer id, DatabaseServerSaveItem saveItem) throws ValidationException {
+    public DatabaseServer save(Integer id, DatabaseServerSaveItem saveItem) throws ValidationException {
 
         DatabaseServerSaveItemValidator.validate(saveItem);
         DatabaseServer databaseServer = repository.findById(id).orElseThrow(() -> new InvalidKeyException("DatabaseServer"));
+        databaseServer.setDisplayName(saveItem.displayName());
         databaseServer.setHostname(saveItem.hostname());
         databaseServer.setDriver(saveItem.driver());
         databaseServer.setPort(saveItem.port());
@@ -56,6 +59,8 @@ public class DatabaseServerService {
 
         // TODO scan for databases on server
         // TODO scan for users on server
+
+        return databaseServer;
     }
 
     public Optional<DatabaseServer> getDataByKey(Integer key) {
