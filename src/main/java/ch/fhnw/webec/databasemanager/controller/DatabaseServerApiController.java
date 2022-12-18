@@ -5,7 +5,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.fhnw.webec.databasemanager.common.DateUtility;
+import ch.fhnw.webec.databasemanager.common.FormatUtility;
 import ch.fhnw.webec.databasemanager.model.AbstractEntity;
+import ch.fhnw.webec.databasemanager.model.DatabaseServer;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -40,10 +42,7 @@ public class DatabaseServerApiController {
             .map(databaseServer -> new DatabaseServerDisplayItem(
                 databaseServer.getId(),
                 databaseServer.getDisplayName(),
-                String.format("%s://%s:%s",
-                    databaseServer.getDriver(),
-                    databaseServer.getHostname(),
-                    databaseServer.getPort()),
+                FormatUtility.formatConnectionString(databaseServer),
                 databaseServer.getDatabases().size(),
                 DateUtility.formatDateTime(databaseServer.getCreatedOn()),
                 DateUtility.formatDateTime(databaseServer.getUpdatedOn())))
@@ -67,8 +66,8 @@ public class DatabaseServerApiController {
 
     @PutMapping("/create")
     public ResponseEntity<?> createDatabaseServer(@RequestBody DatabaseServerSaveItem saveItem) {
-        databaseServerService.create(saveItem);
-        return new ResponseEntity<>(HttpStatus.OK);
+        DatabaseServer databaseServer = databaseServerService.create(saveItem);
+        return new ResponseEntity<>(databaseServer.getId(), HttpStatus.OK);
     }
 
     @PostMapping("/{id}/save")

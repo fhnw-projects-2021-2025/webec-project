@@ -66,8 +66,8 @@ public class DatabaseApiController {
 
     @PutMapping("/create")
     public ResponseEntity<?> createDatabase(@RequestBody DatabaseSaveItem saveItem) {
-        databaseService.create(saveItem);
-        return new ResponseEntity<>(HttpStatus.OK);
+        Database database = databaseService.create(saveItem);
+        return new ResponseEntity<>(database.getId(), HttpStatus.OK);
     }
 
     @PostMapping("/{id}/save")
