@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class DatabaseService {
@@ -43,7 +42,7 @@ public class DatabaseService {
         database.setCreatedOn(new Date());
         database = repository.save(database);
 
-        databaseUserService.create(database.getId(), database.getSqlName());
+        database.setDatabaseUsers(List.of(databaseUserService.create(database.getId(), database.getSqlName())));
 
         // TODO create database
 
