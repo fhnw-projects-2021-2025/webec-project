@@ -1,0 +1,12 @@
+{% extends "layout" %}
+{% block title %}about{% endblock %}
+{% block main%}
+<main>
+    <h1>About</h1>
+    <h2>Javascript Rich-Client</h2>
+    <p>test</p>
+    <h2>Javascript Rich-Client</h2>
+    <p>test</p>
+    <p>test</p>
+</main>
+{% endblock %}

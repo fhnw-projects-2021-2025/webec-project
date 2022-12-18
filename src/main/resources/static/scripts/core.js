@@ -9,11 +9,17 @@ function fillTable(tableElement, columnsDefinitions, rows) {
   rows.forEach((row) => {
     const tr = document.createElement("tr");
 
-    columnsDefinitions.forEach((columnsDefinition) => {
+    columnsDefinitions.forEach((columnsDefinition, i) => {
       if (typeof columnsDefinition === "function") {
         columnsDefinition(tr, row);
       } else {
         const td = document.createElement("td");
+        td.setAttribute(
+          "data-label",
+          tableElement
+            .getElementsByTagName("thead")[0]
+            .getElementsByTagName("th")[i].innerText
+        );
         td.innerText = row[columnsDefinition];
         tr.appendChild(td);
       }

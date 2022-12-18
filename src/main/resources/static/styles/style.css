@@ -51,6 +51,7 @@ div.header-row {
     justify-content: space-between;
     align-items: center;
     padding: 1.25rem 0;
+    flex-wrap: wrap;
 }
 
 div.header-row h1 {
@@ -85,4 +86,16 @@ div.header-row h1 {
 
 .PRODUCTION {
     background-color: #f55200;
+}
+
+@media (max-width: 1020px) {
+    main {
+        margin: 30px;
+    }
+}
+
+@media (max-width: 620px) {
+    html {
+        font-size: 80%;
+    }
 }
