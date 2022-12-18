@@ -8,6 +8,7 @@ import java.util.Date;
 
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.experimental.categories.Category;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.runner.RunWith;
 import org.openqa.selenium.By;
@@ -71,6 +72,7 @@ public class ServerE2ETest {
     }
 
     @Test
+    @Category(E2ETest.class)
     public void addNewServer() throws InterruptedException {
         driver.findElement(By.id("button-add-server")).click();
 
@@ -103,6 +105,7 @@ public class ServerE2ETest {
     }
 
     @Test
+    @Category(E2ETest.class)
     public void editExistingServer() throws InterruptedException {
         var tableRows = driver.findElement(By.tagName("tbody")).findElements(By.tagName("tr"));
         assertEquals(1, tableRows.size());
@@ -153,6 +156,7 @@ public class ServerE2ETest {
     }
 
     @Test
+    @Category(E2ETest.class)
     public void deleteExistingServer() throws InterruptedException {
         var tableRows = driver.findElement(By.tagName("tbody")).findElements(By.tagName("tr"));
         assertEquals(1, tableRows.size());
