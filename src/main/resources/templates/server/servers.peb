@@ -37,6 +37,7 @@
         {{ input(type="number", name="port", label="Port", validators='required min="0" max="65535" ') }}
         {{ input(name="bitwardenAuthUid", label="BitwardenAuthUid") }}
 
+        <div id="form-response-message-wrapper"></div>
         <div class="button-row">
             <button id="button-dialog-cancel" class="icon-text outlined"><span class="material-symbols-outlined">close</span>cancel</button>
             <button id="button-dialog-save" type="submit" class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database server</button>

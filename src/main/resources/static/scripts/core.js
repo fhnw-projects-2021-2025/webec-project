@@ -1,17 +1,23 @@
-function fillTable(tableElement, columnsKeys, rows, customColumns) {
+/**
+ * @param {*} tableElement HTMLTableElement
+ * @param {*} columnsDefinitions is an array where each element represents either a key to resolve the cell's content (rows[key])
+ * or a function for custom rendering the content by the given tr and row as parameters
+ * @param {*} rows datasource of the table
+ */
+function fillTable(tableElement, columnsDefinitions, rows) {
   tableElement.getElementsByTagName("tbody")[0].innerHTML = "";
   rows.forEach((row) => {
     const tr = document.createElement("tr");
 
-    columnsKeys.forEach((key) => {
-      const td = document.createElement("td");
-      td.innerText = row[key];
-      tr.appendChild(td);
+    columnsDefinitions.forEach((columnsDefinition) => {
+      if (typeof columnsDefinition === "function") {
+        columnsDefinition(tr, row);
+      } else {
+        const td = document.createElement("td");
+        td.innerText = row[columnsDefinition];
+        tr.appendChild(td);
+      }
     });
-
-    if (customColumns) {
-      customColumns(tr, row);
-    }
     tableElement.getElementsByTagName("tbody")[0].appendChild(tr);
   });
 }
@@ -39,7 +45,10 @@ function resetFormValidity(formElement) {
  * prints the error message as a subline of the input field
  */
 function registerFormValidationMessagePrinter() {
-  document.querySelectorAll("input").forEach((input) => {
+  [
+    ...document.querySelectorAll("input"),
+    ...document.querySelectorAll("select"),
+  ].forEach((input) => {
     input.addEventListener("blur", (event) => {
       event.target.parentElement.getElementsByClassName(
         "error-message"
@@ -60,4 +69,55 @@ function createActionButton(icon, tooltip, clickEventListener) {
   button.className = "icon material-symbols-outlined";
   button.addEventListener("click", clickEventListener);
   return button;
+}
+
+async function handleFormSubmit(
+  event,
+  postRequest,
+  putRequest,
+  successCallback,
+  errorCallback
+) {
+  event.preventDefault();
+
+  const formResponseMessageWrapper = document.getElementById(
+    "form-response-message-wrapper"
+  );
+  formResponseMessageWrapper.innerHTML = "";
+
+  if (event.submitter.getAttribute("type") !== "submit") {
+    // avoid saving when clicking on cancel button
+    return;
+  }
+
+  const data = new FormData(event.target);
+  const value = Object.fromEntries(data.entries());
+
+  const result = value.id ? await postRequest(value) : await putRequest(value);
+
+  if (result.ok) {
+    resetFormFields(event.target);
+    successCallback?.();
+  } else if (result.status === 400) {
+    const validationMessages = await result.json();
+    const ul = document.createElement("ul");
+
+    Object.entries(validationMessages).forEach(([key, messages]) => {
+      const li = document.createElement("li");
+      li.textContent = key;
+      ul.appendChild(li);
+
+      messages.forEach((message) => {
+        const ulInner = document.createElement("ul");
+        const liInner = document.createElement("li");
+        liInner.textContent = message;
+        ulInner.appendChild(liInner);
+        li.appendChild(ulInner);
+      });
+    });
+
+    formResponseMessageWrapper.appendChild(ul);
+
+    errorCallback?.();
+  }
 }

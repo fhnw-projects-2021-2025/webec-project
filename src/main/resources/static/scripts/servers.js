@@ -7,38 +7,36 @@ const formServerDetail = document.getElementById("form-server-detail");
 
 async function reloadGrid() {
   const servers = await (await getRequest("api/servers")).json();
-  const columnsKeys = [
+  const columnsDefinitions = [
     "displayName",
     "connectionString",
     "numberOfDatabases",
     "createdOn",
     "updatedOn",
+    (tr, server) => {
+      const span = document.createElement("span");
+      span.appendChild(
+        createActionButton("link_off", "unlink server", async () => {
+          await deleteRequest(`api/servers/${server.id}/delete`);
+          reloadGrid();
+        })
+      );
+
+      span.appendChild(
+        createActionButton("edit", "edit server", () =>
+          openEditDialog(server.id)
+        )
+      );
+
+      const td = document.createElement("td");
+      td.classList.add("action-column");
+      td.appendChild(span);
+
+      tr.appendChild(td);
+    },
   ];
 
-  fillTable(tableServers, columnsKeys, servers, (tr, server) => {
-    const buttonDelete = createActionButton(
-      "link_off",
-      "unlink server",
-      async () => {
-        await deleteRequest(`api/servers/${server.id}/delete`);
-        reloadGrid();
-      }
-    );
-
-    const buttonEdit = createActionButton("edit", "edit server", () =>
-      openEditDialog(server.id)
-    );
-
-    const span = document.createElement("span");
-    span.appendChild(buttonDelete);
-    span.appendChild(buttonEdit);
-
-    const td = document.createElement("td");
-    td.classList.add("action-column");
-    td.appendChild(span);
-
-    tr.appendChild(td);
-  });
+  fillTable(tableServers, columnsDefinitions, servers);
 }
 
 async function openEditDialog(id) {
@@ -58,31 +56,17 @@ buttonDialogCancel.addEventListener("click", () => {
   resetFormFields(formServerDetail);
 });
 
-formServerDetail.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  if (event.submitter.getAttribute("type") !== "submit") {
-    // avoid saving when clicking on cancel button
-    return;
-  }
-
-  const data = new FormData(event.target);
-  const value = Object.fromEntries(data.entries());
-  let result;
-  if (value.id) {
-    result = await postRequest(`api/servers/${value.id}/save`, value);
-  } else {
-    result = await putRequest("api/servers/create", value);
-  }
-  if (result.ok) {
-    dialog.close();
-    resetFormFields(formServerDetail);
-    reloadGrid();
-  } else if (result.status === 400) {
-    const validationMessages = await result.json();
-    // todo: show backend validation messages
-  }
-});
+formServerDetail.addEventListener("submit", (event) =>
+  handleFormSubmit(
+    event,
+    async (value) => await postRequest(`api/servers/${value.id}/save`, value),
+    async (value) => await putRequest("api/servers/create", value),
+    () => {
+      dialog.close();
+      reloadGrid();
+    }
+  )
+);
 
 registerFormValidationMessagePrinter();
 

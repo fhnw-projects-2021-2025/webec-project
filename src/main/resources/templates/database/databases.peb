@@ -34,6 +34,7 @@
         {{ input(type="select", name="databaseServerId", label="Database-Server", validators="required", options=databaseServers) }}
         {{ input(type="select", name="purpose", label="Purpose", validators="required", options=purpose) }}
 
+        <div id="form-response-message-wrapper"></div>
         <div class="button-row">
             <button id="button-dialog-cancel" class="icon-text outlined"><span class="material-symbols-outlined">close</span>cancel</button>
             <button id="button-dialog-save" type="submit" class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database</button>

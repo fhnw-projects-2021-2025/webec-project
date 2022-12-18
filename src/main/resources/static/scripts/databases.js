@@ -10,42 +10,51 @@ const formDatabaseDetail = document.getElementById("form-database-detail");
 
 async function reloadGrid() {
   const databases = await (await getRequest("api/databases")).json();
-  const columnsKeys = [
+  const columnsDefinitions = [
     "sqlName",
     "server",
-    "purpose",
+    (tr, database) => {
+      const span = document.createElement("span");
+      span.classList.add("badge");
+      span.classList.add(database.purpose);
+      span.innerText = database.purpose;
+      const td = document.createElement("td");
+      td.appendChild(span);
+      tr.appendChild(td);
+    },
     "createdOn",
     "updatedOn",
+    (tr, database) => {
+      const buttonDelete = createActionButton(
+        "delete",
+        "delete database",
+        async () => {
+          await deleteRequest(`api/databases/${database.id}/delete`);
+          reloadGrid();
+        }
+      );
+
+      const buttonEdit = createActionButton("edit", "edit database", () =>
+        openEditDialog(database.id)
+      );
+      const buttonShowUsers = createActionButton("group", "show users", () =>
+        openUsersDialog(database.id)
+      );
+
+      const span = document.createElement("span");
+      span.appendChild(buttonDelete);
+      span.appendChild(buttonEdit);
+      span.appendChild(buttonShowUsers);
+
+      const td = document.createElement("td");
+      td.classList.add("action-column");
+      td.appendChild(span);
+
+      tr.appendChild(td);
+    },
   ];
 
-  fillTable(tableDatabases, columnsKeys, databases, (tr, database) => {
-    const buttonDelete = createActionButton(
-      "delete",
-      "delete database",
-      async () => {
-        await deleteRequest(`api/databases/${database.id}/delete`);
-        reloadGrid();
-      }
-    );
-
-    const buttonEdit = createActionButton("edit", "edit database", () =>
-      openEditDialog(database.id)
-    );
-    const buttonShowUsers = createActionButton("group", "show users", () =>
-      openUsersDialog(database.id)
-    );
-
-    const span = document.createElement("span");
-    span.appendChild(buttonDelete);
-    span.appendChild(buttonEdit);
-    span.appendChild(buttonShowUsers);
-
-    const td = document.createElement("td");
-    td.classList.add("action-column");
-    td.appendChild(span);
-
-    tr.appendChild(td);
-  });
+  fillTable(tableDatabases, columnsDefinitions, databases);
 }
 
 async function openEditDialog(id) {
@@ -95,31 +104,17 @@ buttonDialogClose.addEventListener("click", () => {
   dialogUsers.close();
 });
 
-formDatabaseDetail.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  if (event.submitter.getAttribute("type") !== "submit") {
-    // avoid saving when clicking on cancel button
-    return;
-  }
-
-  const data = new FormData(event.target);
-  const value = Object.fromEntries(data.entries());
-  let result;
-  if (value.id) {
-    result = await postRequest(`api/databases/${value.id}/save`, value);
-  } else {
-    result = await putRequest("api/databases/create", value);
-  }
-  if (result.ok) {
-    dialogDatabase.close();
-    resetFormFields(formDatabaseDetail);
-    reloadGrid();
-  } else if (result.status === 400) {
-    const validationMessages = await result.json();
-    // todo: show backend validation messages
-  }
-});
+formDatabaseDetail.addEventListener("submit", (event) =>
+  handleFormSubmit(
+    event,
+    async (value) => await postRequest(`api/databases/${value.id}/save`, value),
+    async (value) => await putRequest("api/databases/create", value),
+    () => {
+      dialogDatabase.close();
+      reloadGrid();
+    }
+  )
+);
 
 registerFormValidationMessagePrinter();
 
