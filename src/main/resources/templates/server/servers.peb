@@ -35,7 +35,7 @@
         {{ input(name="hostname", label="Hostname", validators="required") }}
         {{ input(name="driver", label="Driver", validators="required") }}
         {{ input(type="number", name="port", label="Port", validators='required min="0" max="65535" ') }}
-        {{ input(name="bitwardenAuthUid", label="BitwardenAuthUid") }}
+        {{ input(name="bitwardenAuthUid", label="BitwardenAuthUid", validators="required") }}
 
         <div id="form-response-message-wrapper"></div>
         <div class="button-row">
