@@ -1,4 +1,4 @@
-const fillTable = (tableElement, columnsKeys, rows, customColumns) => {
+function fillTable(tableElement, columnsKeys, rows, customColumns) {
   tableElement.getElementsByTagName("tbody")[0].innerHTML = "";
   rows.forEach((row) => {
     const tr = document.createElement("tr");
@@ -14,31 +14,31 @@ const fillTable = (tableElement, columnsKeys, rows, customColumns) => {
     }
     tableElement.getElementsByTagName("tbody")[0].appendChild(tr);
   });
-};
+}
 
-const fillForm = (formElement, data) => {
+function fillForm(formElement, data) {
   Object.entries(data).forEach(([key, value]) => {
     const element = formElement.elements[key];
     element.value = value;
   });
-};
+}
 
-const resetFormFields = (formElement) => {
+function resetFormFields(formElement) {
   Object.values(formElement.elements).forEach((inputElement) => {
     inputElement.value = null;
   });
-};
+}
 
-const resetFormValidity = (formElement) => {
+function resetFormValidity(formElement) {
   formElement
     .querySelectorAll(".error-message")
     .forEach((errorMessage) => (errorMessage.textContent = ""));
-};
+}
 
 /**
  * prints the error message as a subline of the input field
  */
-const registerFormValidationMessagePrinter = () => {
+function registerFormValidationMessagePrinter() {
   document.querySelectorAll("input").forEach((input) => {
     input.addEventListener("blur", (event) => {
       event.target.parentElement.getElementsByClassName(
@@ -51,13 +51,13 @@ const registerFormValidationMessagePrinter = () => {
       )[0].textContent = event.target.validationMessage;
     });
   });
-};
+}
 
-const createActionButton = (icon, tooltip, clickEventListener) => {
+function createActionButton(icon, tooltip, clickEventListener) {
   const button = document.createElement("button");
   button.innerText = icon;
   button.title = tooltip;
-  button.className = 'icon material-symbols-outlined';
+  button.className = "icon material-symbols-outlined";
   button.addEventListener("click", clickEventListener);
   return button;
 }

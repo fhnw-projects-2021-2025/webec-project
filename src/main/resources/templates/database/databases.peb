@@ -3,7 +3,6 @@
 {% block title %}databases{% endblock %}
 
 {% block main %}
-<script type="module" src="{{ href("/scripts/databases.js") }}" ></script>
 <main>
     <div class="header-row">
         <h1>Databases</h1>
@@ -37,7 +36,7 @@
 
         <div class="button-row">
             <button id="button-dialog-cancel" class="icon-text outlined"><span class="material-symbols-outlined">close</span>cancel</button>
-            <button type="submit" class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database</button>
+            <button id="button-dialog-save" type="submit" class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database</button>
         </div>
     </form>
 </dialog>
@@ -61,4 +60,5 @@
         <button id="button-dialog-close" class="icon-text outlined"><span class="material-symbols-outlined">close</span>close</button>
     </div>
 </dialog>
+<script type="application/javascript" src="{{ href("/scripts/databases.js") }}" ></script>
 {% endblock %}
