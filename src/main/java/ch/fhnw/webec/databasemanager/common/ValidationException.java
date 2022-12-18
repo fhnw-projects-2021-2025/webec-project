@@ -1,16 +1,22 @@
 package ch.fhnw.webec.databasemanager.common;
 
-import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class ValidationException extends RuntimeException {
 
-    private final HashMap<String, String> validations;
+    private final List<ValidationMessage> validations;
 
-    public ValidationException(HashMap<String, String> validations) {
+    public ValidationException(List<ValidationMessage> validations) {
         this.validations = validations;
     }
 
-    public HashMap<String, String> getValidations() {
-        return validations;
+    public Map<String, Set<String>> getValidations() {
+        return validations.stream()
+                .collect(Collectors.groupingBy(vam -> vam.field(),
+                        Collectors.mapping(vam -> vam.message(), Collectors.toSet())));
     }
+
 }

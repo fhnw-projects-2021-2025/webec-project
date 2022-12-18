@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 @ControllerAdvice
-public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
+public class CustomResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler({ ValidationException.class })
     public ResponseEntity<Object> handleValidationExceptions(ValidationException ex) {
@@ -17,6 +17,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
     @ExceptionHandler({ InvalidKeyException.class })
     public ResponseEntity<Object> handleInvalidKeyException(InvalidKeyException ex) {
-        return new ResponseEntity<>("Invalid Key for entity " + ex.getEntity(), new HttpHeaders(), HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>("Invalid Key for entity " + ex.getEntity(), new HttpHeaders(),
+                HttpStatus.NOT_FOUND);
     }
 }
