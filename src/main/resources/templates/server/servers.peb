@@ -3,7 +3,6 @@
 {% block title %}servers{% endblock %}
 
 {% block main%}
-<script type="module" src="{{ href("/scripts/servers.js") }}" ></script>
 <main>
     <div class="header-row">
         <h1>Servers</h1>
@@ -40,8 +39,9 @@
 
         <div class="button-row">
             <button id="button-dialog-cancel" class="icon-text outlined"><span class="material-symbols-outlined">close</span>cancel</button>
-            <button type="submit" class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database server</button>
+            <button id="button-dialog-save" type="submit" class="icon-text outlined"><span class="material-symbols-outlined">check</span>save database server</button>
         </div>
     </form>
 </dialog>
+<script type="application/javascript" src="{{ href("/scripts/servers.js") }}" ></script>
 {% endblock %}

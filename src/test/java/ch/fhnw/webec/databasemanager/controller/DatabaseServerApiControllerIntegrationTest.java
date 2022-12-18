@@ -6,7 +6,7 @@ import ch.fhnw.webec.databasemanager.dto.DatabaseServerDisplayItem;
 import ch.fhnw.webec.databasemanager.dto.DatabaseServerItem;
 import ch.fhnw.webec.databasemanager.dto.DatabaseServerSaveItem;
 import ch.fhnw.webec.databasemanager.model.DatabaseServer;
-import ch.fhnw.webec.databasemanager.repository.AbstractRepositoryTest;
+import ch.fhnw.webec.databasemanager.setup.TestDatabaseContextInitializer;
 import ch.fhnw.webec.databasemanager.repository.DatabaseServerRepository;
 import ch.fhnw.webec.databasemanager.service.DatabaseServerService;
 import org.junit.After;
@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
-@ContextConfiguration(initializers = AbstractRepositoryTest.TestDatabaseContextInitializer.class)
+@ContextConfiguration(initializers = TestDatabaseContextInitializer.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class DatabaseServerApiControllerIntegrationTest {
 
@@ -54,8 +54,10 @@ public class DatabaseServerApiControllerIntegrationTest {
     @Before
     public void setup() {
         databaseServerRepository.deleteAll();
-        databaseServer1 = databaseServerService.create(new DatabaseServerSaveItem("DB-Server-1", "db.server1.com", "postgres", 5432, "8296e506-1993-447a-8166-cc15a3034d67"));
-        databaseServer2 = databaseServerService.create(new DatabaseServerSaveItem("DB-Server-2", "db.server2.com", "oracle", 1521, "15adbe10-4982-45fc-a16c-4db938e8e2c5"));
+        databaseServer1 = databaseServerService.create(new DatabaseServerSaveItem("DB-Server-1", "db.server1.com",
+                "postgres", 5432, "8296e506-1993-447a-8166-cc15a3034d67"));
+        databaseServer2 = databaseServerService.create(new DatabaseServerSaveItem("DB-Server-2", "db.server2.com",
+                "oracle", 1521, "15adbe10-4982-45fc-a16c-4db938e8e2c5"));
     }
 
     @After
@@ -65,17 +67,21 @@ public class DatabaseServerApiControllerIntegrationTest {
 
     @Test
     public void testGetDatabaseServers() {
-        ResponseEntity<List<DatabaseServerDisplayItem>> response = template.exchange("/api/servers", HttpMethod.GET, null, new ParameterizedTypeReference<>() {});
+        ResponseEntity<List<DatabaseServerDisplayItem>> response = template.exchange("/api/servers", HttpMethod.GET,
+                null, new ParameterizedTypeReference<>() {
+                });
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(2, Objects.requireNonNull(response.getBody()).size());
-        assertDatabaseServerEquals(databaseServer1, response.getBody().get(0));
-        assertDatabaseServerEquals(databaseServer2, response.getBody().get(1));
+        assertDatabaseServerEquals(databaseServer1, Objects.requireNonNull(response.getBody()).get(0));
+        assertDatabaseServerEquals(databaseServer2, Objects.requireNonNull(response.getBody()).get(1));
     }
 
     @Test
     public void testGetDatabaseServerValidId() {
-        ResponseEntity<DatabaseServerItem> response = template.exchange("/api/servers/" + databaseServer1.getId(), HttpMethod.GET, null, new ParameterizedTypeReference<>() {});
+        ResponseEntity<DatabaseServerItem> response = template.exchange("/api/servers/" + databaseServer1.getId(),
+                HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+                });
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertDatabaseServerEquals(databaseServer1, Objects.requireNonNull(response.getBody()));
@@ -83,7 +89,8 @@ public class DatabaseServerApiControllerIntegrationTest {
 
     @Test
     public void testGetDatabaseServerInvalidId() {
-        ResponseEntity<String> response = template.exchange("/api/servers/" + INVALID_DATABASE_SERVER_ID, HttpMethod.GET, null, String.class);
+        ResponseEntity<String> response = template.exchange("/api/servers/" + INVALID_DATABASE_SERVER_ID,
+                HttpMethod.GET, null, String.class);
 
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
     }
@@ -91,13 +98,17 @@ public class DatabaseServerApiControllerIntegrationTest {
     @Test
     @DirtiesContext
     public void testCreateDatabaseServerWithValidData() {
-        DatabaseServerSaveItem saveItem = new DatabaseServerSaveItem("New-DB-Server", "db.new.server", "Postgres", 5432, "5643d57e-9f26-4e28-894e-02ea128cabf4");
+        DatabaseServerSaveItem saveItem = new DatabaseServerSaveItem("New-DB-Server", "db.new.server", "Postgres", 5432,
+                "5643d57e-9f26-4e28-894e-02ea128cabf4");
         ResponseEntity<Integer> createServerResponse = template.exchange(RequestEntity
-            .put("/api/servers/create")
-            .contentType(MediaType.APPLICATION_JSON)
-            .body(saveItem), Integer.class);
+                .put("/api/servers/create")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(saveItem), Integer.class);
 
-        ResponseEntity<DatabaseServerItem> getServerResponse = template.exchange("/api/servers/" + createServerResponse.getBody(), HttpMethod.GET, null, new ParameterizedTypeReference<>() {});
+        ResponseEntity<DatabaseServerItem> getServerResponse = template.exchange(
+                "/api/servers/" + createServerResponse.getBody(), HttpMethod.GET, null,
+                new ParameterizedTypeReference<>() {
+                });
 
         assertEquals(HttpStatus.OK, createServerResponse.getStatusCode());
         assertEquals(HttpStatus.OK, getServerResponse.getStatusCode());
@@ -108,9 +119,9 @@ public class DatabaseServerApiControllerIntegrationTest {
     public void testCreateDatabaseServerWithInvalidData() {
         DatabaseServerSaveItem saveItem = new DatabaseServerSaveItem("", "", "", null, "");
         ResponseEntity<String> createServerResponse = template.exchange(RequestEntity
-            .put("/api/servers/create")
-            .contentType(MediaType.APPLICATION_JSON)
-            .body(saveItem), String.class);
+                .put("/api/servers/create")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(saveItem), String.class);
 
         assertEquals(HttpStatus.BAD_REQUEST, createServerResponse.getStatusCode());
     }
@@ -118,13 +129,16 @@ public class DatabaseServerApiControllerIntegrationTest {
     @Test
     @DirtiesContext
     public void testSaveDatabaseServerWithValidData() {
-        DatabaseServerSaveItem saveItem = new DatabaseServerSaveItem("New-DB-Server", "db.new.server", "Postgres", 5432, "5643d57e-9f26-4e28-894e-02ea128cabf4");
+        DatabaseServerSaveItem saveItem = new DatabaseServerSaveItem("New-DB-Server", "db.new.server", "Postgres", 5432,
+                "5643d57e-9f26-4e28-894e-02ea128cabf4");
         ResponseEntity<Object> saveServerResponse = template.exchange(RequestEntity
-            .post("/api/servers/" + databaseServer1.getId() + "/save")
-            .contentType(MediaType.APPLICATION_JSON)
-            .body(saveItem), Object.class);
+                .post("/api/servers/" + databaseServer1.getId() + "/save")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(saveItem), Object.class);
 
-        ResponseEntity<DatabaseServerItem> getServerResponse = template.exchange("/api/servers/" + databaseServer1.getId(), HttpMethod.GET, null, new ParameterizedTypeReference<>() {});
+        ResponseEntity<DatabaseServerItem> getServerResponse = template.exchange(
+                "/api/servers/" + databaseServer1.getId(), HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+                });
 
         assertEquals(HttpStatus.OK, saveServerResponse.getStatusCode());
         assertEquals(HttpStatus.OK, getServerResponse.getStatusCode());
@@ -135,11 +149,13 @@ public class DatabaseServerApiControllerIntegrationTest {
     public void testSaveDatabaseServerWithInvalidData() {
         DatabaseServerSaveItem saveItem = new DatabaseServerSaveItem("", "", "", null, "");
         ResponseEntity<String> saveServerResponse = template.exchange(RequestEntity
-            .post("/api/servers/" + databaseServer1.getId() + "/save")
-            .contentType(MediaType.APPLICATION_JSON)
-            .body(saveItem), String.class);
+                .post("/api/servers/" + databaseServer1.getId() + "/save")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(saveItem), String.class);
 
-        ResponseEntity<DatabaseServerItem> getServerResponse = template.exchange("/api/servers/" + databaseServer1.getId(), HttpMethod.GET, null, new ParameterizedTypeReference<>() {});
+        ResponseEntity<DatabaseServerItem> getServerResponse = template.exchange(
+                "/api/servers/" + databaseServer1.getId(), HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+                });
 
         assertEquals(HttpStatus.BAD_REQUEST, saveServerResponse.getStatusCode());
         assertEquals(HttpStatus.OK, getServerResponse.getStatusCode());
@@ -149,8 +165,12 @@ public class DatabaseServerApiControllerIntegrationTest {
     @Test
     @DirtiesContext
     public void testDeleteDatabaseServerWithValidId() {
-        ResponseEntity<Object> deleteServerResponse = template.exchange("/api/servers/" + databaseServer1.getId() + "/delete", HttpMethod.DELETE, null, new ParameterizedTypeReference<>() {});
-        ResponseEntity<String> getServerResponse = template.exchange("/api/servers/" + databaseServer1.getId(), HttpMethod.GET, null, String.class);
+        ResponseEntity<Object> deleteServerResponse = template.exchange(
+                "/api/servers/" + databaseServer1.getId() + "/delete", HttpMethod.DELETE, null,
+                new ParameterizedTypeReference<>() {
+                });
+        ResponseEntity<String> getServerResponse = template.exchange("/api/servers/" + databaseServer1.getId(),
+                HttpMethod.GET, null, String.class);
 
         assertEquals(HttpStatus.OK, deleteServerResponse.getStatusCode());
         assertEquals(HttpStatus.BAD_REQUEST, getServerResponse.getStatusCode());
@@ -158,7 +178,10 @@ public class DatabaseServerApiControllerIntegrationTest {
 
     @Test
     public void testDeleteDatabaseServerWithInvalidId() {
-        ResponseEntity<String> deleteServerResponse = template.exchange("/api/servers/" + INVALID_DATABASE_SERVER_ID + "/delete", HttpMethod.DELETE, null, new ParameterizedTypeReference<>() {});
+        ResponseEntity<String> deleteServerResponse = template.exchange(
+                "/api/servers/" + INVALID_DATABASE_SERVER_ID + "/delete", HttpMethod.DELETE, null,
+                new ParameterizedTypeReference<>() {
+                });
 
         assertEquals(HttpStatus.BAD_REQUEST, deleteServerResponse.getStatusCode());
     }

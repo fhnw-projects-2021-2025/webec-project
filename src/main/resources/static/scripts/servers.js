@@ -5,17 +5,29 @@ const buttonDialogCancel = document.getElementById("button-dialog-cancel");
 const buttonAddServer = document.getElementById("button-add-server");
 const formServerDetail = document.getElementById("form-server-detail");
 
-const reloadGrid = async () => {
+async function reloadGrid() {
   const servers = await (await getRequest("api/servers")).json();
-  const columnsKeys = ["displayName", "connectionString", "numberOfDatabases", "createdOn", "updatedOn"];
+  const columnsKeys = [
+    "displayName",
+    "connectionString",
+    "numberOfDatabases",
+    "createdOn",
+    "updatedOn",
+  ];
 
   fillTable(tableServers, columnsKeys, servers, (tr, server) => {
-    const buttonDelete = createActionButton("link_off", "unlink server", async () => {
-      await deleteRequest(`api/servers/${server.id}/delete`);
-      reloadGrid();
-    });
+    const buttonDelete = createActionButton(
+      "link_off",
+      "unlink server",
+      async () => {
+        await deleteRequest(`api/servers/${server.id}/delete`);
+        reloadGrid();
+      }
+    );
 
-    const buttonEdit = createActionButton("edit", "edit server", () => openEditDialog(server.id));
+    const buttonEdit = createActionButton("edit", "edit server", () =>
+      openEditDialog(server.id)
+    );
 
     const span = document.createElement("span");
     span.appendChild(buttonDelete);
@@ -27,14 +39,14 @@ const reloadGrid = async () => {
 
     tr.appendChild(td);
   });
-};
+}
 
-const openEditDialog = async (id) => {
+async function openEditDialog(id) {
   const data = await getRequest(`api/servers/${id}`);
   resetFormValidity(formServerDetail);
   dialog.showModal();
   fillForm(formServerDetail, await data.json());
-};
+}
 
 buttonAddServer.addEventListener("click", () => {
   resetFormValidity(formServerDetail);
@@ -74,4 +86,4 @@ formServerDetail.addEventListener("submit", async (event) => {
 
 registerFormValidationMessagePrinter();
 
-await reloadGrid();
+document.addEventListener("DOMContentLoaded", async () => await reloadGrid());

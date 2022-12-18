@@ -6,7 +6,7 @@ import ch.fhnw.webec.databasemanager.model.Database;
 import ch.fhnw.webec.databasemanager.model.DatabasePurpose;
 import ch.fhnw.webec.databasemanager.model.DatabaseServer;
 import ch.fhnw.webec.databasemanager.model.DatabaseUser;
-import ch.fhnw.webec.databasemanager.repository.AbstractRepositoryTest;
+import ch.fhnw.webec.databasemanager.setup.TestDatabaseContextInitializer;
 import ch.fhnw.webec.databasemanager.repository.DatabaseRepository;
 import ch.fhnw.webec.databasemanager.repository.DatabaseUserRepository;
 import org.junit.Before;
@@ -30,12 +30,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 @RunWith(SpringRunner.class)
-@ContextConfiguration(initializers = AbstractRepositoryTest.TestDatabaseContextInitializer.class)
+@ContextConfiguration(initializers = TestDatabaseContextInitializer.class)
 @SpringBootTest
 public class DatabaseUserServiceTest {
 
     @Autowired
-    private  DatabaseUserService databaseUserService;
+    private DatabaseUserService databaseUserService;
 
     @MockBean
     private DatabaseUserRepository databaseUserRepository;
@@ -47,9 +47,12 @@ public class DatabaseUserServiceTest {
 
     private final Database database = new Database("DATABASE_1", new DatabaseServer(), DatabasePurpose.DEVELOPMENT);
 
-    private final DatabaseUser databaseUser1 = new DatabaseUser("DATABASE_USER_1", "f69c80c1-bad5-408c-bd09-92cadaeb8a1f", database);
-    private final DatabaseUser databaseUser2 = new DatabaseUser("DATABASE_USER_2", "8cdb919f-afc8-4c56-87e8-5a94d9bfba0e", database);
-    private final DatabaseUser databaseUser3 = new DatabaseUser("DATABASE_USER_3", "d588e6d7-d8d0-490b-94b4-1fe957ce9c7d", database);
+    private final DatabaseUser databaseUser1 = new DatabaseUser("DATABASE_USER_1",
+            "f69c80c1-bad5-408c-bd09-92cadaeb8a1f", database);
+    private final DatabaseUser databaseUser2 = new DatabaseUser("DATABASE_USER_2",
+            "8cdb919f-afc8-4c56-87e8-5a94d9bfba0e", database);
+    private final DatabaseUser databaseUser3 = new DatabaseUser("DATABASE_USER_3",
+            "d588e6d7-d8d0-490b-94b4-1fe957ce9c7d", database);
 
     @Before
     public void setup() {
@@ -59,7 +62,8 @@ public class DatabaseUserServiceTest {
         databaseUser3.setId(3);
 
         Mockito.when(databaseUserRepository.save(any())).thenAnswer(i -> i.getArguments()[0]);
-        Mockito.when(databaseUserRepository.findByDatabase(database)).thenReturn(Optional.of(List.of(databaseUser1, databaseUser2, databaseUser3)));
+        Mockito.when(databaseUserRepository.findByDatabase(database))
+                .thenReturn(Optional.of(List.of(databaseUser1, databaseUser2, databaseUser3)));
 
         Mockito.when(databaseRepository.findById(any())).thenReturn(Optional.empty());
         Mockito.when(databaseRepository.findById(VALID_DATABASE_ID)).thenReturn(Optional.of(database));
@@ -73,7 +77,8 @@ public class DatabaseUserServiceTest {
         assertEquals("new-user-name", databaseUser.getDisplayName());
         assertEquals(VALID_DATABASE_ID, databaseUser.getDatabase().getId());
         assertNotNull(databaseUser.getBitwardenAuthUid());
-        assertTrue(currentDate.compareTo(databaseUser.getCreatedOn()) * databaseUser.getCreatedOn().compareTo(new Date()) >= 0);
+        assertTrue(currentDate.compareTo(databaseUser.getCreatedOn())
+                * databaseUser.getCreatedOn().compareTo(new Date()) >= 0);
 
         verify(databaseUserRepository, times(1)).save(databaseUser);
     }

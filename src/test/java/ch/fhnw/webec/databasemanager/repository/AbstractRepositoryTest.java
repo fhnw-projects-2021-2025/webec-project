@@ -5,11 +5,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ApplicationContextInitializer;
-import org.springframework.context.ConfigurableApplicationContext;
-import org.springframework.test.context.support.TestPropertySourceUtils;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.junit.jupiter.Container;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,32 +20,13 @@ public abstract class AbstractRepositoryTest<ENTITY extends AbstractEntity, REPO
     @Autowired
     private REPOSITORY repository;
 
-    @Container
-    static PostgreSQLContainer container = new PostgreSQLContainer("postgres:15.1")
-        .withDatabaseName("database-manager-testdb")
-        .withUsername("postgres")
-        .withPassword("postgres");
-
-    static {
-        container.start();
-    }
-
     protected List<ENTITY> testData = new ArrayList<>();
 
     protected abstract void loadTestData();
+
     protected abstract ENTITY createNewEntity();
+
     protected abstract ENTITY updateEntity(ENTITY entity);
-
-    public static class TestDatabaseContextInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
-
-        @Override
-        public void initialize(ConfigurableApplicationContext applicationContext) {
-            TestPropertySourceUtils.addInlinedPropertiesToEnvironment(applicationContext,
-                "spring.datasource.url=" + container.getJdbcUrl(),
-                "spring.datasource.username=" + container.getUsername(),
-                "spring.datasource.password=" + container.getPassword());
-        }
-    }
 
     @BeforeEach
     public void setup() {
