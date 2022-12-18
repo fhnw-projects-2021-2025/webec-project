@@ -3,6 +3,7 @@
 {% block title %}servers{% endblock %}
 
 {% block main%}
+<script type="module" src="{{ href("/scripts/servers.js") }}" ></script>
 <main>
     <div class="header-row">
         <h1>Servers</h1>
@@ -15,6 +16,8 @@
             <th>Display name</th>
             <th>Connection string</th>
             <th>Number of databases</th>
+            <th>Created on</th>
+            <th>Updated on</th>
             <th></th>
         </tr>
         </thead>

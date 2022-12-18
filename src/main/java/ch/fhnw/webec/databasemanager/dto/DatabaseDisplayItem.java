@@ -6,5 +6,7 @@ public record DatabaseDisplayItem(
         Integer id,
         String sqlName,
         String server,
-        DatabasePurpose purpose) {
+        DatabasePurpose purpose,
+        String createdOn,
+        String updatedOn) {
 }

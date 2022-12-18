@@ -52,3 +52,12 @@ const registerFormValidationMessagePrinter = () => {
     });
   });
 };
+
+const createActionButton = (icon, tooltip, clickEventListener) => {
+  const button = document.createElement("button");
+  button.innerText = icon;
+  button.title = tooltip;
+  button.className = 'icon material-symbols-outlined';
+  button.addEventListener("click", clickEventListener);
+  return button;
+}

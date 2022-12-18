@@ -1,7 +1,16 @@
-{% macro input(type="text", name, label, value, validators) %}
+{% macro input(type="text", name, label, value, validators, options=[]) %}
     <div class="input-wrapper">
         <label for="{{ name }}" >{{ label }}</label>
+{% if type == 'select' %}
+        <select id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ validators }}>
+            <option selected disabled>Select an option...</option>
+            {% for option in options %}
+                <option value="{{ option.id }}">{{ option.displayText }}</option>
+            {% endfor %}
+        </select>
+{% else %}
         <input type="{{ type }}" id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ validators }} />
+{% endif %}
         <span class="error-message"></span>
     </div>
 {% endmacro %}
