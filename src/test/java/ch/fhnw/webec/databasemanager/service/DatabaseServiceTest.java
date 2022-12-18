@@ -7,7 +7,7 @@ import ch.fhnw.webec.databasemanager.model.Database;
 import ch.fhnw.webec.databasemanager.model.DatabasePurpose;
 import ch.fhnw.webec.databasemanager.model.DatabaseServer;
 import ch.fhnw.webec.databasemanager.model.DatabaseUser;
-import ch.fhnw.webec.databasemanager.repository.AbstractRepositoryTest;
+import ch.fhnw.webec.databasemanager.setup.TestDatabaseContextInitializer;
 import ch.fhnw.webec.databasemanager.repository.DatabaseRepository;
 import ch.fhnw.webec.databasemanager.repository.DatabaseServerRepository;
 import org.junit.Before;
@@ -31,7 +31,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 @RunWith(SpringRunner.class)
-@ContextConfiguration(initializers = AbstractRepositoryTest.TestDatabaseContextInitializer.class)
+@ContextConfiguration(initializers = TestDatabaseContextInitializer.class)
 @SpringBootTest
 public class DatabaseServiceTest {
 
@@ -67,14 +67,16 @@ public class DatabaseServiceTest {
         Mockito.when(databaseRepository.findById(2)).thenReturn(Optional.of(database2));
         Mockito.when(databaseRepository.findById(3)).thenReturn(Optional.of(database3));
         Mockito.when(databaseRepository.save(any())).thenAnswer(i -> i.getArguments()[0]);
-        Mockito.when(databaseRepository.findByDatabaseServer(databaseServer)).thenReturn(Optional.of(List.of(database1, database2, database3)));
+        Mockito.when(databaseRepository.findByDatabaseServer(databaseServer))
+                .thenReturn(Optional.of(List.of(database1, database2, database3)));
         Mockito.doNothing().when(databaseRepository).delete(any());
 
         Mockito.when(databaseUserService.create(any(), any())).thenReturn(new DatabaseUser());
         Mockito.doNothing().when(databaseUserService).deleteByDatabaseId(any());
 
         Mockito.when(databaseServerRepository.findById(any())).thenReturn(Optional.empty());
-        Mockito.when(databaseServerRepository.findById(VALID_DATABASE_SERVER_ID)).thenReturn(Optional.of(databaseServer));
+        Mockito.when(databaseServerRepository.findById(VALID_DATABASE_SERVER_ID))
+                .thenReturn(Optional.of(databaseServer));
     }
 
     @Test
@@ -121,10 +123,14 @@ public class DatabaseServiceTest {
 
     @Test
     public void testCreateInvalidItem() {
-        assertThrows(ValidationException.class, () -> databaseService.create(new DatabaseSaveItem("new-database", VALID_DATABASE_SERVER_ID, null)));
-        assertThrows(ValidationException.class, () -> databaseService.create(new DatabaseSaveItem("", VALID_DATABASE_SERVER_ID, DatabasePurpose.TEST)));
-        assertThrows(ValidationException.class, () -> databaseService.create(new DatabaseSaveItem("new-database", null, DatabasePurpose.TEST)));
-        assertThrows(InvalidKeyException.class, () -> databaseService.create(new DatabaseSaveItem("new-database", INVALID_DATABASE_SERVER_ID, DatabasePurpose.TEST)));
+        assertThrows(ValidationException.class,
+                () -> databaseService.create(new DatabaseSaveItem("new-database", VALID_DATABASE_SERVER_ID, null)));
+        assertThrows(ValidationException.class,
+                () -> databaseService.create(new DatabaseSaveItem("", VALID_DATABASE_SERVER_ID, DatabasePurpose.TEST)));
+        assertThrows(ValidationException.class,
+                () -> databaseService.create(new DatabaseSaveItem("new-database", null, DatabasePurpose.TEST)));
+        assertThrows(InvalidKeyException.class, () -> databaseService
+                .create(new DatabaseSaveItem("new-database", INVALID_DATABASE_SERVER_ID, DatabasePurpose.TEST)));
 
         verify(databaseRepository, never()).save(any());
         verify(databaseUserService, never()).create(any(), any());
@@ -133,7 +139,8 @@ public class DatabaseServiceTest {
     @Test
     public void testSaveValidItem() {
         Date currentDate = new Date();
-        DatabaseSaveItem item = new DatabaseSaveItem("updated-database", VALID_DATABASE_SERVER_ID, DatabasePurpose.DEVELOPMENT);
+        DatabaseSaveItem item = new DatabaseSaveItem("updated-database", VALID_DATABASE_SERVER_ID,
+                DatabasePurpose.DEVELOPMENT);
         Database database = databaseService.save(database1.getId(), item);
 
         assertEquals(item.sqlName(), database.getSqlName());
@@ -145,11 +152,16 @@ public class DatabaseServiceTest {
 
     @Test
     public void testSaveInvalidItem() {
-        assertThrows(ValidationException.class, () -> databaseService.save(database1.getId(), new DatabaseSaveItem("new-database", VALID_DATABASE_SERVER_ID, null)));
-        assertThrows(ValidationException.class, () -> databaseService.save(database1.getId(), new DatabaseSaveItem("", VALID_DATABASE_SERVER_ID, DatabasePurpose.TEST)));
-        assertThrows(ValidationException.class, () -> databaseService.save(database1.getId(), new DatabaseSaveItem("new-database", null, null)));
-        assertThrows(InvalidKeyException.class, () -> databaseService.save(database1.getId(), new DatabaseSaveItem("new-database", INVALID_DATABASE_SERVER_ID, DatabasePurpose.TEST)));
-        assertThrows(InvalidKeyException.class, () -> databaseService.save(INVALID_DATABASE_ID, new DatabaseSaveItem("new-database", VALID_DATABASE_SERVER_ID, DatabasePurpose.TEST)));
+        assertThrows(ValidationException.class, () -> databaseService.save(database1.getId(),
+                new DatabaseSaveItem("new-database", VALID_DATABASE_SERVER_ID, null)));
+        assertThrows(ValidationException.class, () -> databaseService.save(database1.getId(),
+                new DatabaseSaveItem("", VALID_DATABASE_SERVER_ID, DatabasePurpose.TEST)));
+        assertThrows(ValidationException.class,
+                () -> databaseService.save(database1.getId(), new DatabaseSaveItem("new-database", null, null)));
+        assertThrows(InvalidKeyException.class, () -> databaseService.save(database1.getId(),
+                new DatabaseSaveItem("new-database", INVALID_DATABASE_SERVER_ID, DatabasePurpose.TEST)));
+        assertThrows(InvalidKeyException.class, () -> databaseService.save(INVALID_DATABASE_ID,
+                new DatabaseSaveItem("new-database", VALID_DATABASE_SERVER_ID, DatabasePurpose.TEST)));
 
         verify(databaseRepository, never()).save(any());
     }
