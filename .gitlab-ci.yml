@@ -30,7 +30,7 @@ maven-build:
 maven-test:
   image: maven:3.8.3-openjdk-17
   stage: test
-  script: "mvn -DexcludedGroups=ch.fhnw.webec.databasemanager.e2e.E2ETest test"
+  script: "mvn test"
   artifacts:
     when: always
     reports:
