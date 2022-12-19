@@ -8,7 +8,6 @@ import java.util.Date;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.experimental.categories.Category;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.runner.RunWith;
 import org.openqa.selenium.By;
@@ -72,7 +71,7 @@ public class ServerE2ETest {
     }
 
     @Test
-    @Category(E2ETest.class)
+
     public void addNewServer() throws InterruptedException {
         var page = ServerPage.create(driver, port);
         page.getButtonAddServer().click();
@@ -104,7 +103,7 @@ public class ServerE2ETest {
     }
 
     @Test
-    @Category(E2ETest.class)
+
     public void editExistingServer() throws InterruptedException {
         var page = ServerPage.create(driver, port);
         var tableRows = page.getTableRows();
@@ -156,7 +155,7 @@ public class ServerE2ETest {
     }
 
     @Test
-    @Category(E2ETest.class)
+
     public void deleteExistingServer() throws InterruptedException {
         var page = ServerPage.create(driver, port);
         var tableRows = page.getTableRows();
