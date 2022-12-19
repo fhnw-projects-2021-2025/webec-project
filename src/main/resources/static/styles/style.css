@@ -68,7 +68,6 @@ div.header-row h1 {
     display: flex;
     justify-content: right;
     align-items: center;
-    padding-top: 1.25rem;
     gap: 1.25rem;
 }
 

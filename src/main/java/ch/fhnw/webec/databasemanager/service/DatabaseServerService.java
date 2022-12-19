@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class DatabaseServerService {
@@ -29,11 +28,11 @@ public class DatabaseServerService {
         DatabaseServerSaveItemValidator.validate(saveItem);
 
         DatabaseServer databaseServer = new DatabaseServer(
-            saveItem.displayName(),
-            saveItem.hostname(),
-            saveItem.driver(),
-            saveItem.port(),
-            saveItem.bitwardenAuthUid());
+                saveItem.displayName(),
+                saveItem.hostname(),
+                saveItem.driver(),
+                saveItem.port(),
+                saveItem.bitwardenAuthUid());
         databaseServer.setCreatedOn(new Date());
 
         repository.save(databaseServer);
@@ -47,7 +46,8 @@ public class DatabaseServerService {
     public DatabaseServer save(Integer id, DatabaseServerSaveItem saveItem) throws ValidationException {
 
         DatabaseServerSaveItemValidator.validate(saveItem);
-        DatabaseServer databaseServer = repository.findById(id).orElseThrow(() -> new InvalidKeyException("DatabaseServer"));
+        DatabaseServer databaseServer = repository.findById(id)
+                .orElseThrow(() -> new InvalidKeyException("DatabaseServer"));
         databaseServer.setDisplayName(saveItem.displayName());
         databaseServer.setHostname(saveItem.hostname());
         databaseServer.setDriver(saveItem.driver());
@@ -73,8 +73,8 @@ public class DatabaseServerService {
 
     public void deleteById(Integer id) {
         databaseService.deleteByServer(repository
-            .findById(id)
-            .orElseThrow(() -> new InvalidKeyException("databaseServer")));
+                .findById(id)
+                .orElseThrow(() -> new InvalidKeyException("databaseServer")));
         repository.deleteById(id);
     }
 }
