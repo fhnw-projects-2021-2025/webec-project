@@ -92,7 +92,7 @@ public class DatabaseServerApiControllerIntegrationTest {
         ResponseEntity<String> response = template.exchange("/api/servers/" + INVALID_DATABASE_SERVER_ID,
                 HttpMethod.GET, null, String.class);
 
-        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
     @Test
@@ -173,7 +173,7 @@ public class DatabaseServerApiControllerIntegrationTest {
                 HttpMethod.GET, null, String.class);
 
         assertEquals(HttpStatus.OK, deleteServerResponse.getStatusCode());
-        assertEquals(HttpStatus.BAD_REQUEST, getServerResponse.getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, getServerResponse.getStatusCode());
     }
 
     @Test
@@ -183,7 +183,7 @@ public class DatabaseServerApiControllerIntegrationTest {
                 new ParameterizedTypeReference<>() {
                 });
 
-        assertEquals(HttpStatus.BAD_REQUEST, deleteServerResponse.getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, deleteServerResponse.getStatusCode());
     }
 
     private void assertDatabaseServerEquals(DatabaseServer databaseServer, DatabaseServerDisplayItem displayItem) {

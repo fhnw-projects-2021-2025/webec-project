@@ -52,16 +52,13 @@ public class DatabaseUserService {
         Database database = databaseRepository.findById(databaseId)
                 .orElseThrow(() -> new InvalidKeyException("database"));
 
-        List<DatabaseUser> users = repository
-                .findByDatabase(database)
-                .orElseThrow(() -> new InvalidKeyException("database"));
-        repository.deleteAll(users);
+        repository.deleteAll(repository.findByDatabase(database));
 
     }
 
     public List<DatabaseUser> getDataByDatabaseId(Integer databaseId) {
         Database database = databaseRepository.findById(databaseId)
                 .orElseThrow(() -> new InvalidKeyException("database"));
-        return repository.findByDatabase(database).orElseThrow();
+        return repository.findByDatabase(database);
     }
 }

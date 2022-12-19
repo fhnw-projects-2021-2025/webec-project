@@ -123,7 +123,7 @@ public class DatabaseApiControllerIntegrationTest {
         ResponseEntity<String> response = template.exchange("/api/databases/" + INVALID_DATABASE_ID, HttpMethod.GET,
                 null, String.class);
 
-        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
     @Test
@@ -151,7 +151,7 @@ public class DatabaseApiControllerIntegrationTest {
         ResponseEntity<String> response = template.exchange("/api/databases/" + INVALID_DATABASE_ID + "/users",
                 HttpMethod.GET, null, String.class);
 
-        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
     @Test
@@ -193,7 +193,7 @@ public class DatabaseApiControllerIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(saveItem), String.class);
 
-        assertEquals(HttpStatus.BAD_REQUEST, createDatabaseResponse.getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, createDatabaseResponse.getStatusCode());
     }
 
     @Test
@@ -245,7 +245,7 @@ public class DatabaseApiControllerIntegrationTest {
                 HttpMethod.GET, null, new ParameterizedTypeReference<>() {
                 });
 
-        assertEquals(HttpStatus.BAD_REQUEST, saveDatabaseResponse.getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, saveDatabaseResponse.getStatusCode());
         assertEquals(HttpStatus.OK, getDatabaseResponse.getStatusCode());
         assertDatabaseEquals(database1, Objects.requireNonNull(getDatabaseResponse.getBody()));
     }
@@ -260,7 +260,7 @@ public class DatabaseApiControllerIntegrationTest {
                 HttpMethod.GET, null, String.class);
 
         assertEquals(HttpStatus.OK, deleteDatabaseResponse.getStatusCode());
-        assertEquals(HttpStatus.BAD_REQUEST, getDatabaseResponse.getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, getDatabaseResponse.getStatusCode());
     }
 
     @Test
@@ -270,7 +270,7 @@ public class DatabaseApiControllerIntegrationTest {
                 new ParameterizedTypeReference<>() {
                 });
 
-        assertEquals(HttpStatus.BAD_REQUEST, deleteDatabaseResponse.getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, deleteDatabaseResponse.getStatusCode());
     }
 
     public void assertDatabaseEquals(Database database, DatabaseDisplayItem displayItem) {
