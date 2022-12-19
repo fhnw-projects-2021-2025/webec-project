@@ -19,6 +19,7 @@ async function reloadGrid() {
       span.classList.add(database.purpose);
       span.innerText = database.purpose;
       const td = document.createElement("td");
+      td.setAttribute("data-label", "Purpose");
       td.appendChild(span);
       tr.appendChild(td);
     },
