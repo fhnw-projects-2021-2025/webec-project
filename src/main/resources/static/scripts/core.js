@@ -45,6 +45,10 @@ function resetFormValidity(formElement) {
   formElement
     .querySelectorAll(".error-message")
     .forEach((errorMessage) => (errorMessage.textContent = ""));
+  const formResponseMessageWrapper = document.getElementById(
+    "form-response-message-wrapper"
+  );
+  formResponseMessageWrapper.innerHTML = "";
 }
 
 /**

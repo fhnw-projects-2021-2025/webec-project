@@ -1,6 +1,6 @@
 {% extends "layout" %}
 
-{% block title %}databases{% endblock %}
+{% block title %}Databases{% endblock %}
 
 {% block main %}
 <main>
@@ -61,5 +61,5 @@
         <button id="button-dialog-close" class="icon-text outlined"><span class="material-symbols-outlined">close</span>close</button>
     </div>
 </dialog>
-<script type="application/javascript" src="{{ href("/scripts/databases.js") }}" ></script>
+<script src="{{ href("/scripts/databases.js") }}" ></script>
 {% endblock %}

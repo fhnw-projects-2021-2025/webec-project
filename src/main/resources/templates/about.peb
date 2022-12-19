@@ -1,5 +1,6 @@
 {% extends "layout" %}
-{% block title %}about{% endblock %}
+{% block language %}de{% endblock %}
+{% block title %}About{% endblock %}
 {% block main%}
 <main>
     <h1>About</h1>

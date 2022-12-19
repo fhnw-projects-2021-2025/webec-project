@@ -46,6 +46,11 @@ async function openEditDialog(id) {
   fillForm(formServerDetail, await data.json());
 }
 
+dialog.addEventListener("close", () => {
+  resetFormFields(formServerDetail);
+  resetFormFields(formDatabaseDetail);
+});
+
 buttonAddServer.addEventListener("click", () => {
   resetFormValidity(formServerDetail);
   dialog.showModal();

@@ -1,6 +1,6 @@
 {% extends "layout" %}
 
-{% block title %}servers{% endblock %}
+{% block title %}Servers{% endblock %}
 
 {% block main%}
 <main>
@@ -34,7 +34,7 @@
         {{ input(name="displayName", label="Display name", validators="required") }}
         {{ input(name="hostname", label="Hostname", validators="required") }}
         {{ input(name="driver", label="Driver", validators="required") }}
-        {{ input(type="number", name="port", label="Port", validators='required min="0" max="65535" ') }}
+        {{ input(type="number", name="port", label="Port", validators='required min=0 max=65535 ') }}
         {{ input(name="bitwardenAuthUid", label="BitwardenAuthUid", validators="required") }}
 
         <div id="form-response-message-wrapper"></div>
@@ -44,5 +44,5 @@
         </div>
     </form>
 </dialog>
-<script type="application/javascript" src="{{ href("/scripts/servers.js") }}" ></script>
+<script src="{{ href("/scripts/servers.js") }}" ></script>
 {% endblock %}
