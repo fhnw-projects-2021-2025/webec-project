@@ -63,7 +63,7 @@ public class DatabaseUserServiceTest {
 
         Mockito.when(databaseUserRepository.save(any())).thenAnswer(i -> i.getArguments()[0]);
         Mockito.when(databaseUserRepository.findByDatabase(database))
-                .thenReturn(Optional.of(List.of(databaseUser1, databaseUser2, databaseUser3)));
+                .thenReturn(List.of(databaseUser1, databaseUser2, databaseUser3));
 
         Mockito.when(databaseRepository.findById(any())).thenReturn(Optional.empty());
         Mockito.when(databaseRepository.findById(VALID_DATABASE_ID)).thenReturn(Optional.of(database));

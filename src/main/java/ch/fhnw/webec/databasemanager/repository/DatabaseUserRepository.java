@@ -10,5 +10,5 @@ import java.util.Optional;
 public interface DatabaseUserRepository extends IRepository<DatabaseUser> {
 
     @Query("SELECT u FROM DatabaseUser u WHERE u.database = ?1")
-    Optional<List<DatabaseUser>> findByDatabase(Database database);
+    List<DatabaseUser> findByDatabase(Database database);
 }
