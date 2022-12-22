@@ -1,24 +1,16 @@
 package ch.fhnw.webec.databasemanager.e2e;
 
-import ch.fhnw.webec.databasemanager.dto.DatabaseServerSaveItem;
-import ch.fhnw.webec.databasemanager.setup.TestDatabaseContextInitializer;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.Before;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.runner.RunWith;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import java.time.Duration;
 
-@RunWith(SpringRunner.class)
-@ContextConfiguration(initializers = TestDatabaseContextInitializer.class)
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+
 public class AbstractE2ETest {
 
     @LocalServerPort

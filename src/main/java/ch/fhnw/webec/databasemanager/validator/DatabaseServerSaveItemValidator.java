@@ -25,11 +25,9 @@ public class DatabaseServerSaveItemValidator {
 
         if (saveItem.port() == null) {
             validations.add(new ValidationMessage("port", "Port name is required"));
-        }
-        if (saveItem.port() < 0) {
+        } else if (saveItem.port() < 0) {
             validations.add(new ValidationMessage("port", "Port must be greater than 0"));
-        }
-        if (saveItem.port() >= 65535) {
+        } else if (saveItem.port() >= 65535) {
             validations.add(new ValidationMessage("port", "Port must be less than 65535"));
         }
 

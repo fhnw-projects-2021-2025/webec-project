@@ -7,16 +7,24 @@ import ch.fhnw.webec.databasemanager.model.DatabasePurpose;
 import ch.fhnw.webec.databasemanager.model.DatabaseServer;
 import ch.fhnw.webec.databasemanager.service.DatabaseServerService;
 import ch.fhnw.webec.databasemanager.service.DatabaseService;
+import ch.fhnw.webec.databasemanager.setup.TestDatabaseContextInitializer;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.openqa.selenium.By;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.Date;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+@RunWith(SpringRunner.class)
+@ContextConfiguration(initializers = TestDatabaseContextInitializer.class)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class DatabaseE2ETest extends AbstractE2ETest {
 
     @Autowired

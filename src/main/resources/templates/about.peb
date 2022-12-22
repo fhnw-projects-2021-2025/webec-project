@@ -34,7 +34,7 @@
     <p>Ein Responsive-Design wurde umgesetzt.</p>
 
     <h3>Exceptional Test-Coverage</h3>
-    <p>Die Applikation (besonders das Backend) wird relativ detailliert getestet. Insgesamt 69 Tests wurden geschrieben. Damit wird die folgende Test-Coverage erreicht:</p>
+    <p>Die Applikation (besonders das Backend) wird relativ detailliert getestet. Insgesamt 72 Tests wurden geschrieben. Damit wird die folgende Test-Coverage erreicht:</p>
     <table id="table-servers">
         <thead>
             <tr>
