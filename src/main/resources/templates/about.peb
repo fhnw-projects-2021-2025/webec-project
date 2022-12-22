@@ -3,10 +3,95 @@
 {% block main%}
 <main>
     <h1>About</h1>
-    <h2>Javascript Rich-Client</h2>
-    <p>test</p>
-    <h2>Javascript Rich-Client</h2>
-    <p>test</p>
-    <p>test</p>
+    <h2>Projektbeschreibung</h2>
+    <p>Die Applikation hat das Ziel, Datenbank-Verbindungen mit deren Datenbanken und Benutzern zu verwalten. Datenbanken und Benutzer sollen automatisch angelegt werden (diese Anforderung wurde jedoch nicht umgesetzt).</p>
+    <p>Hintergrund: Für eigene Demo-Projekte betreiben wir einen eigenen Linux Server, welcher mittels Docker verschiedenste (eigene) Web-Services / -Applikationen bereitstellt. Die meisten dieser Applikationen besitzen eine eigene Postgres-Datenbank mit einem eigenen dedizierten DB-User. Bis anhin haben wir die Datenbanken und User mittels Shell-Scripten über SSH auf dem direkt Server verwaltet.</p>
+    <p>Die Applikation beinhaltet folgende Entitäten:</p>
+    <ul>
+        <li>DatabaseServer: Beinhaltet die Verbindungsinformationen zu einem DB-Server</li>
+        <li>Database: Repräsentiert eine Datenbank mit Name und Verwendung</li>
+        <li>DatabaseUser: Definiert einen Benutzer einer Datenbank.</li>
+    </ul>
+    <p>Daraus resultieren folgende Abhängigkeiten</p>
+    <ul>
+        <li>DatabaseServer - Database: 1:n</li>
+        <li>Database - DatabaseUser: n:1 (ist als n:1 implementiert, weil wir im Moment pro Datenbank nur einen Benutzer benötigen) </li>
+    </ul>
+
+    <h2>Abgrenzungen</h2>
+    <p>Folgende Ideen / Features wurden im Rahmen des Projektes nicht umgesetzt:</p>
+    <ul>
+        <li>Anlegen von Datenbanken und Benutzern auf physischem DB-Server: Es blieb uns leider keine Zeit, das Ausführen von SQL-Statements auf anderen DB-Servern zu implementieren.</li>
+        <li>Integration von Bitwarden: Es war geplant, Bitwarden über eine API anzubinden, und dort die Passwörter für Server und Benutzer abzulegen. Allerdings ist dafür eine kostenpflichtige Variante von Bitwarden nötig, weswegen wir uns gegen eine Anbindung entschieden haben.</li>
+    </ul>
+
+    <h2>Individuelle Features</h2>
+    <h3>Rich-Client with JavaScript</h3>
+    <p>Die Kommunikation zwischen UI und Backend geschieht mittels REST-Schnittstelle.</p>
+
+    <h3>Sophisticated and responsive design (down to 360×640)</h3>
+    <p>Ein Responsive-Design wurde umgesetzt.</p>
+
+    <h3>Exceptional Test-Coverage</h3>
+    <p>Die Applikation (besonders das Backend) wird relativ detailliert getestet. Insgesamt 69 Tests wurden geschrieben. Damit wird die folgende Test-Coverage erreicht:</p>
+    <table id="table-servers">
+        <thead>
+            <tr>
+                <th>Element</th>
+                <th>Getestete Klassen</th>
+                <th>Getestete Methoden</th>
+                <th>Getestete Linien</th>
+            </tr>
+        </thead>
+            <tr>
+                <td data-label="Element">common</td>
+                <td data-label="Getestete Klassen">100 %</td>
+                <td data-label="Getestete Methoden">100 %</td>
+                <td data-label="Getestete Methoden">100 %</td>
+            </tr>
+            <tr>
+                <td data-label="Element">controller</td>
+                <td data-label="Getestete Klassen">100 %</td>
+                <td data-label="Getestete Methoden">90 %</td>
+                <td data-label="Getestete Methoden">86 %</td>
+            </tr>
+            <tr>
+                <td data-label="Element">dto</td>
+                <td data-label="Getestete Klassen">87 %</td>
+                <td data-label="Getestete Methoden">87 %</td>
+                <td data-label="Getestete Methoden">87 %</td>
+            </tr>
+            <tr>
+                <td data-label="Element">model</td>
+                <td data-label="Getestete Klassen">100 %</td>
+                <td data-label="Getestete Methoden">89 %</td>
+                <td data-label="Getestete Methoden">83 %</td>
+            </tr>
+            <tr>
+                <td data-label="Element">repository</td>
+                <td data-label="Getestete Klassen">100 %</td>
+                <td data-label="Getestete Methoden">100 %</td>
+                <td data-label="Getestete Methoden">100 %</td>
+            </tr>
+            <tr>
+                <td data-label="Element">service</td>
+                <td data-label="Getestete Klassen">100 %</td>
+                <td data-label="Getestete Methoden">100 %</td>
+                <td data-label="Getestete Methoden">100 %</td>
+            </tr>
+            <tr>
+                <td data-label="Element">validator</td>
+                <td data-label="Getestete Klassen">100 %</td>
+                <td data-label="Getestete Methoden">100 %</td>
+                <td data-label="Getestete Methoden">100 %</td>
+            </tr>
+        <tbody>
+        </tbody>
+    </table>
+    <h2>Developers</h2>
+    <ul>
+        <li>Seya Schmassmann <a href="mailto:seya.schmassmann@students.fhnw.ch">seya.schmassmann@students.fhnw.ch</a></li>
+        <li>Dario Wigger <a href="mailto:dario.wigger@students.fhnw.ch">dario.wigger@students.fhnw.ch</a></li>
+    </ul>
 </main>
 {% endblock %}
