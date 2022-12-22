@@ -65,6 +65,11 @@ async function openEditDialog(id) {
   fillForm(formDatabaseDetail, await data.json());
 }
 
+dialog.addEventListener("close", () => {
+  resetFormFields(formServerDetail);
+  resetFormFields(formDatabaseDetail);
+});
+
 function showPassword(id) {
   // TODO load password from bitwarden
 }

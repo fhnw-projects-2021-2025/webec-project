@@ -2,8 +2,8 @@
     <div class="input-wrapper">
         <label for="{{ name }}" >{{ label }}</label>
 {% if type == 'select' %}
-        <select id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ validators }}>
-            <option selected disabled>Select an option...</option>
+        <select id="{{ name }}" name="{{ name }}" {{ validators }}>
+            <option selected disabled value="">Select an option...</option>
             {% for option in options %}
                 <option value="{{ option.id }}">{{ option.displayText }}</option>
             {% endfor %}
