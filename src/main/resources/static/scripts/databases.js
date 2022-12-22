@@ -5,7 +5,7 @@ const dialogDatabase = document.getElementById("dialog-database-detail");
 const dialogUsers = document.getElementById("dialog-database-users");
 const buttonDialogCancel = document.getElementById("button-dialog-cancel");
 const buttonDialogClose = document.getElementById("button-dialog-close");
-const buttonAddDatabase = document.getElementById("button-add-database");
+const buttonAddDatabase = document.getElementById("button-add");
 const formDatabaseDetail = document.getElementById("form-database-detail");
 
 async function reloadGrid() {

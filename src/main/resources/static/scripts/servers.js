@@ -2,7 +2,7 @@ const tableServers = document.getElementById("table-servers");
 
 const dialog = document.getElementById("dialog-server-detail");
 const buttonDialogCancel = document.getElementById("button-dialog-cancel");
-const buttonAddServer = document.getElementById("button-add-server");
+const buttonAddServer = document.getElementById("button-add");
 const formServerDetail = document.getElementById("form-server-detail");
 
 async function reloadGrid() {
