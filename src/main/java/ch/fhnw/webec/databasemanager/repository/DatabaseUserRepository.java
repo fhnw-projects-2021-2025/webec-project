@@ -5,7 +5,6 @@ import ch.fhnw.webec.databasemanager.model.DatabaseUser;
 import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface DatabaseUserRepository extends IRepository<DatabaseUser> {
 

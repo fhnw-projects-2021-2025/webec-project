@@ -48,7 +48,6 @@ async function openEditDialog(id) {
 
 dialog.addEventListener("close", () => {
   resetFormFields(formServerDetail);
-  resetFormFields(formDatabaseDetail);
 });
 
 buttonAddServer.addEventListener("click", () => {

@@ -23,7 +23,7 @@ public class DatabaseSaveItemValidator {
             validations.add(new ValidationMessage("purpose", "Purpose name is required"));
         }
 
-        // todo: add validators
+        // TODO validate bitwarden auth uid
 
         if (!validations.isEmpty()) {
             throw new ValidationException(validations);

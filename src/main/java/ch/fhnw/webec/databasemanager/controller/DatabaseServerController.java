@@ -11,10 +11,4 @@ public class DatabaseServerController {
         return "server/servers";
     }
 
-    // todo: find better way
-    @GetMapping("/")
-    public String defaultPage() {
-        return "redirect:servers";
-    }
-
 }

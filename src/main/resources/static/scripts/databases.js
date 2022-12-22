@@ -65,8 +65,7 @@ async function openEditDialog(id) {
   fillForm(formDatabaseDetail, await data.json());
 }
 
-dialog.addEventListener("close", () => {
-  resetFormFields(formServerDetail);
+dialogDatabase.addEventListener("close", () => {
   resetFormFields(formDatabaseDetail);
 });
 
