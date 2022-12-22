@@ -1,5 +1,6 @@
 package ch.fhnw.webec.databasemanager.setup;
 
+import org.jetbrains.annotations.NotNull;
 import org.springframework.context.ApplicationContextInitializer;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.test.context.support.TestPropertySourceUtils;
@@ -19,7 +20,7 @@ public class TestDatabaseContextInitializer implements ApplicationContextInitial
     }
 
     @Override
-    public void initialize(ConfigurableApplicationContext applicationContext) {
+    public void initialize(@NotNull ConfigurableApplicationContext applicationContext) {
         TestPropertySourceUtils.addInlinedPropertiesToEnvironment(applicationContext,
                 "spring.datasource.url=" + container.getJdbcUrl(),
                 "spring.datasource.username=" + container.getUsername(),
