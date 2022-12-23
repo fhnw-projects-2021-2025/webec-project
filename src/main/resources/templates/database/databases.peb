@@ -6,7 +6,7 @@
 <main>
     <div class="header-row">
         <h1>Databases</h1>
-        <button id="button-add-database" class="icon-text"><span class="material-symbols-outlined">add</span>add database</button>
+        <button id="button-add" class="icon-text"><span class="material-symbols-outlined">add</span>add database</button>
     </div>
 
     <table id="table-databases">

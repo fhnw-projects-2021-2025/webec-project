@@ -15,8 +15,7 @@ public class ValidationException extends RuntimeException {
 
     public Map<String, Set<String>> getValidations() {
         return validations.stream()
-                .collect(Collectors.groupingBy(vam -> vam.field(),
-                        Collectors.mapping(vam -> vam.message(), Collectors.toSet())));
+                .collect(Collectors.groupingBy(ValidationMessage::field, Collectors.mapping(ValidationMessage::message, Collectors.toSet())));
     }
 
 }
